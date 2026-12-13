@@ -85,13 +85,11 @@ A PowerShell toolkit for fast, live triage of a Windows computer.  It is run fro
 |-- run-triage.cmd                 Launcher (recommended)
 |-- run-triage.ps1                 Entry point : console, unattended and GUI modes
 |-- config\
-|   |-- TriageConfig.psd1          Shared settings (module list, binaries, event
-|                                  logs, browsers, defaults)
+|   |-- TriageConfig.psd1          Shared settings (module list, binaries, event logs, browsers, and defaults)
 |-- modules\
 |   |-- triage.psd1                Module manifest
 |   |-- triage.psm1                Orchestrator (Invoke-DfirTriageScan)
-|   |-- functions.psm1             Shared helpers (logging, config, hashing
-|   |                              helpers, registry, hives)
+|   |-- functions.psm1             Shared helpers (logging, config, hashing helpers, registry, and hives)
 |   |-- GuiMain.psm1               GUI
 |   |-- 001_Device.psm1            Collection modules
 |   |-- 002_Users.psm1             "  "
@@ -110,12 +108,9 @@ A PowerShell toolkit for fast, live triage of a Windows computer.  It is run fro
 |   |-- Invoke_EDD.psm1            "  "
 |   |-- Get_FileHashes.psm1        File Hashing
 |   |-- Get_CaseArchive.psm1       Archiving
-|-- bin\                           Third-party and trusted binaries (not stored
-|                                  in git)
-|-- _scratch\                      Temporary working folder (created and removed 
-|                                  automatically)
-|-- Get_BinaryFileHashes.ps1       File that hashes files in the \bin\ folder and
-|                                  creates the .json file
+|-- bin\                           Third-party and trusted binaries (not stored in git)
+|-- _scratch\                      Temporary working folder (created and removed automatically)
+|-- Get_BinaryFileHashes.ps1       File that hashes files in the \bin\ folder and creates the .json file
 |-- LICENSE
 |-- README.md
 -----------------------------------
@@ -254,7 +249,7 @@ Each module writes to its own numbered folder inside the case folder.  See the f
 
 5. **005_System** -- PnP devices and signed drivers, USB device history, logical and mapped disks, hotfixes, shadow copies, 50 newest DLLs, persistence-related registry locations (AppCertDLLs, AppInit_DLLs, Active Setup, Winlogon values, Session Manager, shell extensions and commands, LSA packages, browser helper objects), UAC and audit policy, boot configuration, Run-dialog history and typed paths (per user), Start menu data, and executables under the Windows folder that are not validly signed.
 
-6. **006_Prefetch** -- Metadata for Prefetch files, file listing of the Windows Temp folder and each profile's `\Roaming\` and `\Temp\` folders.
+6. **006_Prefetch** -- Metadata for Prefetch files and file listing of the Windows Temp folder and each user profile's `\Roaming\` and `\Temp\` folders.
 
 7. **007_Event_Logs** -- Native `.evtx` export of the logs named under `EventLogs` (using `wevtutil epl`, nothing is loaded into PowerShell memory), with entry counts shown as each log is exported.
 
