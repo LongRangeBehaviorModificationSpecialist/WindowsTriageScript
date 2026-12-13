@@ -172,7 +172,7 @@ Make sure you place all of the `.mui` files in a sub-directory of the `\bin\` fo
 ### 4.3 Build The Hash Manifest
 
 
-Every file in `\bin/` must be listed in `\bin\__hashes.json`.  At start-up the tool re-hashes each file and registers only those that match.  A missing or modified tool is refused, and the collector that needs it logs an error instead of running the target's copy.
+Every file in `\bin\` must be listed in `\bin\__hashes.json`.  At start-up the tool re-hashes each file and registers only those that match.  A missing or modified tool is refused, and the collector that needs it logs an error instead of running the target's copy.
 
 The helper file `Get_BinaryFilesHashes.ps1` creates the manifest.  Run it from the toolkit root after any change to `\bin\`, and make sure it writes `\bin\__hashes.json` ( the file name the loader reads ).
 
