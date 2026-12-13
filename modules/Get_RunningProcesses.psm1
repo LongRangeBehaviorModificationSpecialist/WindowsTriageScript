@@ -16,7 +16,7 @@ function Get-RunningProcesses {
     The function waits for the tool to finish, then logs completion and
     the elapsed time.
 
-    This is different from the 004_Process module, which lists processes,
+    This is different from the '004_Process' module, which lists processes,
     services, and drivers as CSV text.
 
     This function saves process memory itself, which can be very large,
@@ -43,15 +43,15 @@ function Get-RunningProcesses {
     Invoke-DfirTriageScan -ResultsFolder $Folder -Operator 'SA John Doe' `
         -CaseNumber '26-12345' -GetProcesses
 
-    The usual way this function runs: Invoke-DfirTriageScan calls it when
+    The usual way this function runs : Invoke-DfirTriageScan calls it when
     '-GetProcesses' is given.
 
     .NOTES
-    Requires an elevated ( Administrator ) session and MagnetProcessCapture
+    Requires an elevated (Administrator) session and MagnetProcessCapture
     in the bin folder, verified by 'Get-TriageBinary'.
 
     Completion is reported when the tool exits; its exit code is not
-    checked, so look in the Process_Capture folder to confirm that dumps
+    checked, so look in the 'Process_Capture' folder to confirm that dumps
     were written.
 
     Errors are logged and do not throw.
