@@ -68,15 +68,15 @@ A PowerShell toolkit for fast, live triage of a Windows computer.  It is run fro
 
 ## 2. Requirements
 
-1. _Operating System_ -- Windows 10 / 11 or Windows Server.
+1. **Operating System** -- Windows 10 / 11 or Windows Server.
 
-2. PowerShell -- Windows PowerShell 5.1 (the tested platform).
+2. **PowerShell** -- Windows PowerShell 5.1 (the tested platform).
 
-3. Privileges -- Local Administrator (the tool exits with code 2 otherwise).
+3. **Privileges** -- Local Administrator (the tool exits with code 2 otherwise).
 
-4. Collection drive -- Formatted with the NTFS or exFAT file system.  Do not use FAT32 -- the 4 GB file limit breaks RAM images.  When capturing RAM, free space should exceed installed RAM by about 10 percent.
+4. **Collection drive** -- Formatted with the NTFS or exFAT file system.  Do not use FAT32 -- the 4 GB file limit breaks RAM images.  When capturing RAM, free space should exceed installed RAM by about 10 percent.
 
-5. Binaries -- The files listed in [Setup](#4-setup), placed in the `\bin\` directory.
+5. **Binaries** -- The files listed in [Setup](#4-setup), placed in the `\bin\` directory.
 
 ## 3. Folder Layout
 
