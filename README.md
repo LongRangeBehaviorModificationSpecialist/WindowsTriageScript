@@ -50,7 +50,7 @@ Do not open the collected files on the target computer.  Move the collection dri
 
 - Eleven collection modules ( *device*, *users*, *network*, *processes*, *system*, *prefetch*, *event logs*, *firewall*, *encryption*, *internet*, and *raw artifacts* ) that can be run all together or selected individually.
 
-- Optional captures using third-party tools : **Encrypted Disk Detector**, **Magnet Process Capture**, and **Magnet RAM Capture**.
+- Optional captures using third-party tools  :  **Encrypted Disk Detector**, **Magnet Process Capture**, and **Magnet RAM Capture**.
 
 - Per-user registry data for **every** profile on the machine ( logged-on or not ), not only the account running the script.
 
@@ -303,9 +303,9 @@ Before a RAM capture the tool checks that the destination media is not FAT32 and
 
 For every local, domain, or Entra ID profile the tool finds:
 
-- **Logged-on user :**  the live hive under `HKEY_USERS/<SID>` is read, and a snapshot is saved with `reg save`.
+- **Logged-on user**  :  the live hive under `HKEY_USERS\<SID>` is read, and a snapshot is saved with `reg save`.
 
-- **Logged-off user :**  `NTUSER.DAT` and its `.LOG1` / `.LOG2` files are copied unchanged into `\Registry_Hives\<SID><`.
+- **Logged-off user**  :  `NTUSER.DAT` and its `.LOG1` / `.LOG2` files are copied unchanged into `\Registry_Hives\<SID>`.
 
 A **working copy** is loaded temporarily as `\HKU\TRIAGE_<SID>`, read, and unloaded.  The original is never loaded.
 
