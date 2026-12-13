@@ -92,9 +92,9 @@ Do not open the collected files on the target computer.  Move the collection dri
 \WindowsTriageScript\
 |-- run-triage.cmd                 Launcher ( recommended )
 |-- run-triage.ps1                 Entry point : console, unattended and GUI modes
-|-- config/
+|-- config\
 |   |-- TriageConfig.psd1          Shared settings ( module list, binaries, event logs, browsers, defaults )
-|-- modules/
+|-- modules\
 |   |-- triage.psd1                Module manifest
 |   |-- triage.psm1                Orchestrator ( Invoke-DfirTriageScan )
 |   |-- functions.psm1             Shared helpers ( logging, config, hashing helpers, registry, hives )
