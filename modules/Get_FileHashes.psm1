@@ -39,7 +39,7 @@ function Get-StreamHash {
         SHA256  -   Uppercase hexadecimal string of the SHA256 hash.
 
         MD5     -   Uppercase hexadecimal string of the MD5 hash
-                    ( or $null if omitted ).
+                    (or $null if omitted).
 
     .NOTES
     The file is opened with shared read/write access and automatically
