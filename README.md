@@ -56,11 +56,11 @@ Do not open the collected files on the target computer.  Move the collection dri
 
 - Browser history, searches and downloads for Chrome, Edge, Brave, Vivaldi, and Firefox ( all profiles ).
 
-- Three ways to run it : interactive console, fully unattended ( for EDR or remote shells ), and a GUI.
+- Three ways to run it  :  interactive console, fully unattended ( for EDR or remote shells ), and a GUI.
 
 - Meaningful exit codes for automation.
 
-- Trusted-binary checks : tools in `\bin\` are verified against a SHA-256 manifest and refused if they do not match.
+- Trusted-binary checks  :  tools in `\bin\` are verified against a SHA-256 manifest and refused if they do not match.
 
 - UTC timestamps in a single log file.
 
@@ -74,13 +74,13 @@ Do not open the collected files on the target computer.  Move the collection dri
 ## 2. Requirements
 
 
-1. Operating System : Windows 10 / 11 or Windows Server.
+1. Operating System  :  Windows 10 / 11 or Windows Server.
 
-2. PowerShell : Windows PowerShell 5.1 ( the tested platform ).
+2. PowerShell  :  Windows PowerShell 5.1 ( the tested platform ).
 
-3. Privileges : Local Administrator ( the tool exits with code 2 otherwise ).
+3. Privileges  :  Local Administrator ( the tool exits with code 2 otherwise ).
 
-4. Collection drive : NTFS or exFAT.  Do not use FAT32 ( 4 GB file limit breaks RAM images ).  When capturing RAM, free space should exceed installed RAM by about 10 percent.
+4. Collection drive  :  NTFS or exFAT.  Do not use FAT32 -- 4 GB file limit breaks RAM images.  When capturing RAM, free space should exceed installed RAM by about 10 percent.
 
 5. Binaries : The files listed in [Setup](#4-setup), placed in the `\bin\` directory.
 
@@ -93,11 +93,13 @@ Do not open the collected files on the target computer.  Move the collection dri
 |-- run-triage.cmd                 Launcher ( recommended )
 |-- run-triage.ps1                 Entry point : console, unattended and GUI modes
 |-- config\
-|   |-- TriageConfig.psd1          Shared settings ( module list, binaries, event logs, browsers, defaults )
+|   |-- TriageConfig.psd1          Shared settings ( module list, binaries, event
+|                                  logs, browsers, defaults )
 |-- modules\
 |   |-- triage.psd1                Module manifest
 |   |-- triage.psm1                Orchestrator ( Invoke-DfirTriageScan )
-|   |-- functions.psm1             Shared helpers ( logging, config, hashing helpers, registry, hives )
+|   |-- functions.psm1             Shared helpers ( logging, config, hashing
+|                                  helpers, registry, hives )
 |   |-- GuiMain.psm1               GUI
 |   |-- 001_Device.psm1            Collection modules
 |   |-- 002_Users.psm1             "  "
@@ -116,9 +118,12 @@ Do not open the collected files on the target computer.  Move the collection dri
 |   |-- Invoke_EDD.psm1            "  "
 |   |-- Get_FileHashes.psm1        File Hashing
 |   |-- Get_CaseArchive.psm1       Archiving
-|-- bin\                           Third-party and trusted binaries ( not stored in git )
-|-- _scratch\                      Temporary working folder ( created and removed automatically )
-|-- Get_BinaryFileHashes.ps1       File that hashes files in the \bin\ folder and creates the .json file
+|-- bin\                           Third-party and trusted binaries ( not stored
+|                                  in git )
+|-- _scratch\                      Temporary working folder ( created and removed 
+|                                  automatically )
+|-- Get_BinaryFileHashes.ps1       File that hashes files in the \bin\ folder and
+|                                  creates the .json file
 |-- LICENSE
 |-- README.md
 -----------------------------------
