@@ -35,8 +35,8 @@ function Get-Gui {
     The folder under which the case results folder is created, passed on
     to 'Get-InitialSetup'.
 
-    When it is empty, 'Get-InitialSetup' uses its default ( normally the
-    toolkit folder ).  Use external media so that results are not written
+    When it is empty, 'Get-InitialSetup' uses its default (normally the
+    toolkit folder).  Use external media so that results are not written
     to the examined computer.
 
     .INPUTS
@@ -45,8 +45,8 @@ function Get-Gui {
     .OUTPUTS
     System.Management.Automation.PSCustomObject.
 
-    The result of the last run ( the same object that
-    'Invoke-DfirTriageScan' stores in '$global:TriageResult' ), with
+    The result of the last run (the same object that
+    'Invoke-DfirTriageScan' stores in '$global:TriageResult'), with
     ExitCode, Errors, Warnings, ResultsFolder, LogFile, and Duration.
 
     If the worker produced no result, an object whose only property
