@@ -11,7 +11,7 @@ function Get-InitialSetup {
     subfolder containing an empty '<name>_Script.log' file.
 
     The IPv4 address is taken from the interface that owns the
-    lowest-metric default route ( 0.0.0.0/0 ).
+    lowest-metric default route (0.0.0.0/0).
 
     If no address can be found, '0.0.0.0' is used in the folder name.
 
@@ -118,8 +118,8 @@ function Write-OutputToCsv {
     Writes collected data to a UTF-8 CSV file.
 
     .DESCRIPTION
-    Exports Data to OutputFile with 'Export-Csv' ( no type information
-    header, UTF-8 encoding ).
+    Exports Data to OutputFile with 'Export-Csv' (no type information
+    header, UTF-8 encoding).
 
     If Data is $null or an empty collection, a single line of text,
     'No data was found when running this operation.', is written to
@@ -223,11 +223,11 @@ function Show-Message {
     .PARAMETER Message
     Text to display.
 
-    Ignored when Level is SUCCESS and File is supplied ( the text
-    is generated ).
+    Ignored when Level is SUCCESS and File is supplied (the text
+    is generated).
 
     .PARAMETER Level
-    Severity of the message: INFO ( default ), WARNING, ERROR or SUCCESS.
+    Severity of the message: INFO (default), WARNING, ERROR or SUCCESS.
 
     .PARAMETER File
     One or more file paths.
@@ -237,15 +237,15 @@ function Show-Message {
     Used with Level SUCCESS to build the 'Output saved to' message.
 
     .PARAMETER ExecutionTime
-    Pre-formatted duration text ( see 'Format-TriageDuration' ) appended to
+    Pre-formatted duration text (see 'Format-TriageDuration') appended to
     the auto-generated SUCCESS message.
 
     .PARAMETER TimestampColor
     Console color of the '[timestamp]' prefix.  Default is Cyan.
 
     .PARAMETER MessageColor
-    Console color for INFO messages.  Other levels use their fixed
-    severity color.  Default is Gray.
+    Console color for INFO messages.  Other levels use their fixed severity
+    color.  Default is Gray.
 
     .PARAMETER NoTime
     Omits the timestamp prefix.
@@ -256,7 +256,7 @@ function Show-Message {
     Also appends the message to the log file in $LogFile.
 
     .PARAMETER SpaceAbove
-    Prints a blank line above the message ( ignored when -NoTime is used ).
+    Prints a blank line above the message (ignored when '-NoTime' is used).
 
     .EXAMPLE
     Show-Message -Message 'Collecting event logs' -Level INFO `
@@ -386,7 +386,7 @@ function Write-LogMessage {
     to the console.
 
     .DESCRIPTION
-    Writes '[yyyy-MM-ddTHH:mm:ss.fffZ] Message' ( UTC ) to the file
+    Writes '[yyyy-MM-ddTHH:mm:ss.fffZ] Message' (UTC) to the file
     named by '$LogFile' using UTF-8 encoding.
 
     Use this when something belongs in the log but should not appear
@@ -438,8 +438,8 @@ function Write-OutputToFile {
     'Command:' header.
 
     .DESCRIPTION
-    Formats Data as it would appear in the console ( Out-String, 4096
-    characters wide so tables are not truncated ) and writes it to
+    Formats Data as it would appear in the console (Out-String, 4096
+    characters wide so tables are not truncated) and writes it to
     'OutputFile' as UTF-8.
 
     If Command is supplied, a 'Command: <text>' header and a blank
@@ -456,8 +456,8 @@ function Write-OutputToFile {
     .PARAMETER Command
     Text of the command that produced the data.
 
-    Written as a header for documentation purposes only; it is
-    not executed.
+    Written as a header for documentation purposes only; it is not
+    executed.
 
     .PARAMETER Data
     The object(s) to write.  Rendered with 'Out-String'.
@@ -603,7 +603,7 @@ function Test-IfExists {
 
     .DESCRIPTION
     For Type FOLDER, checks FolderName and, if present, logs
-    '[ /name/ ] directory created successfully'.
+    '[ \name\ ] directory created successfully'.
 
     For Type FILE, checks FileName and, if present, logs
     '[ name ] file was created successfully'.
@@ -624,7 +624,7 @@ function Test-IfExists {
     Used when Type is FILE.
 
     .PARAMETER Type
-    What to check: FOLDER or FILE.
+    What to check : FOLDER or FILE.
 
     .EXAMPLE
     Test-IfExists `
@@ -694,14 +694,14 @@ function Get-PerUserRegistryValue {
     reads the value names and data under '<Root>\<SubKey>' and
     returns one object per value.
 
-    Users whose hive could not be prepared ( no Root ) and users
+    Users whose hive could not be prepared (no Root) and users
     who do not have the key are skipped silently.
 
     Data formatting: byte arrays are returned as a lowercase hex
     string; other arrays are joined with '; '.
 
-    The PowerShell housekeeping properties ( PSPath, PSParentPath,
-    etc. ) are excluded.
+    The PowerShell housekeeping properties (PSPath, PSParentPath,
+    etc.) are excluded.
 
     .PARAMETER SubKey
     Registry path relative to the root of the user hive, for
@@ -919,8 +919,8 @@ function Mount-TriageUserHives {
         Not logged on
             'NTUSER.DAT', 'NTUSER.DAT.LOG1' and 'NTUSER.DAT.LOG2'
             are copied into '\HiveFolder\<SID>\' as evidence.  A
-            second, disposable copy ( with its logs, so Windows
-            can replay them ) is placed in ScratchFolder and loaded
+            second, disposable copy (with its logs, so Windows
+            can replay them) is placed in ScratchFolder and loaded
             as '\HKEY_USERS\TRIAGE_<SID>\'.
 
     Any hives left over from a previous run are unloaded first by
@@ -932,8 +932,8 @@ function Mount-TriageUserHives {
     Call 'Dismount-TriageUserHives' when finished.
 
     .PARAMETER HiveFolder
-    Folder in which the preserved hive files are stored ( one subfolder
-    per SID ).
+    Folder in which the preserved hive files are stored (one subfolder
+    per SID).
 
     Created if missing.
 
@@ -1096,8 +1096,8 @@ function Dismount-TriageUserHives {
     the scratch folder.
 
     .DESCRIPTION
-    Calls Clear-TriageHives to unload every TRIAGE_* hive ( including any
-    left behind by a failed run ), then deletes ScratchFolder and its
+    Calls Clear-TriageHives to unload every TRIAGE_* hive (including any
+    left behind by a failed run), then deletes ScratchFolder and its
     contents.
 
     If the folder cannot be removed, a WARNING is logged.
@@ -1229,7 +1229,7 @@ function Disable-PSReadLineHistory {
     <#
     .SYNOPSIS
     Turns off PSReadLine history saving for the current PowerShell
-    session ( best effort ).
+    session (best effort).
 
     .DESCRIPTION
     Sets the PSReadLine history save style to SaveNothing so that
@@ -1255,7 +1255,7 @@ function Disable-PSReadLineHistory {
     None.
 
     .NOTES
-    If PSReadLine is not loaded ( non-interactive launch ) there is
+    If PSReadLine is not loaded (non-interactive launch) there is
     nothing to disable, and this is logged as such.
     #>
 
@@ -1304,7 +1304,7 @@ function Write-LaunchContext {
         -   a WARNING if '-NoProfile' was not used, because profile
             scripts on the target may have run,
 
-        -   the size and last-write time ( UTC ) of the history file,
+        -   the size and last-write time (UTC) of the history file,
             or a note that it does not exist.
 
     This lets an examiner later separate changes caused by the tool
@@ -1385,14 +1385,14 @@ function Initialize-TriageSystemTools {
     trusted hash manifest.
 
     .DESCRIPTION
-    Reads 'bin\__hashes.json' and computes the SHA256 hash of every
+    Reads '\bin\__hashes.json' and computes the SHA256 hash of every
     file listed.
 
     Files that are missing or whose hash does not match are logged
     as ERROR and are not trusted.
 
     Verified top-level .exe files are registered in
-    '$global:TriageSys' ( file name without extension -> full path ),
+    '$global:TriageSys' (file name without extension => full path),
     which is what 'Get-TriageBinary' uses to decide whether a tool
     may be run.
 
@@ -1403,8 +1403,8 @@ function Initialize-TriageSystemTools {
     no tools are registered, so any later call to 'Get-TriageBinary'
     will fail.
 
-    A summary line ( verified count, failed count and callable tool
-    names ) is logged at the end.
+    A summary line (verified count, failed count and callable tool
+    names) is logged at the end.
 
     .PARAMETER ToolkitRoot
     Root folder of the toolkit.
@@ -1423,7 +1423,7 @@ function Initialize-TriageSystemTools {
 
     .NOTES
     The manifest is expected to contain a 'Files' array of objects
-    with 'Path' ( relative to '\bin\' ) and 'SHA256' properties.
+    with 'Path' (relative to '\bin\') and 'SHA256' properties.
     #>
 
     [CmdletBinding()]
@@ -1493,8 +1493,8 @@ function Show-TriageBanner {
     Displays the introduction banner when the application starts.
 
     .DESCRIPTION
-    Prints the tool name, author and last-updated date ( from the
-    "Branding" section of the configuration ), the purpose of the
+    Prints the tool name, author and last-updated date (from the
+    'Branding' section of the configuration), the purpose of the
     tool, and the operating instructions and warnings for the
     operator, including the instruction not to view the results
     on the target computer.
@@ -1568,9 +1568,9 @@ function Write-CaseInfo {
     .DESCRIPTION
     Writes a JSON record containing the tool version, operator,
     agency, case number, computer name, account used to run the tool,
-    start time ( UTC, ISO 8601 ), local UTC offset, PowerShell version,
+    start time (UTC, ISO 8601), local UTC offset, PowerShell version,
     launch command line, the options selected for the run, and a list
-    of known changes the tool makes to the target ( KnownTargetChanges ).
+    of known changes the tool makes to the target (KnownTargetChanges).
 
     Run this before the results are hashed so that the file is covered
     by the hash manifest.
@@ -1585,7 +1585,7 @@ function Write-CaseInfo {
     Case number assigned to the investigation.
 
     .PARAMETER Selected
-    Dictionary ( hashtable or ordered dictionary ) of the options and
+    Dictionary (hashtable or ordered dictionary) of the options and
     modules chosen for this run.
 
     Stored under 'Options'.
@@ -1689,11 +1689,11 @@ function Invoke-RegistryCommand {
     Executes Command with its error stream merged into the output,
     then separates the error records from the data:
 
-        -   'Path not found' errors are logged as INFO ( 'No data
-            found for registry key [ ... ]' ), since a key that
+        -   'Path not found' errors are logged as INFO ('No data
+            found for registry key [ ... ]'), since a key that
             does not exist is a normal finding.
 
-        -   Any other error ( for example, access denied ) is logged
+        -   Any other error (for example, access denied) is logged
             as ERROR.
 
     The data objects, without the errors, are returned to the caller.
@@ -1867,20 +1867,20 @@ function Read-PowerShellDataFile {
 function Import-TriageConfig {
     <#
     .SYNOPSIS
-    Loads 'config\TriageConfig.psd1' into module scope. Private;
+    Loads '\config\TriageConfig.psd1' into module scope. Private;
     do not export.
 
     .DESCRIPTION
     Reads the configuration data file from the toolkit and checks
-    that the required top-level keys ( 'Modules', 'Binaries',
-    'Defaults' ) exist.
+    that the required top-level keys ('Modules', 'Binaries',
+    'Defaults') exist.
 
     Relative binary paths are converted to full paths under
     ToolkitRoot.
 
     The loaded configuration is then extended with ToolkitRoot,
-    ConfigPath and ConfigSha256 ( the SHA256 hash of the config
-    file, so the exact settings used can be recorded ), and stored
+    ConfigPath and ConfigSha256 (the SHA256 hash of the config
+    file, so the exact settings used can be recorded), and stored
     in '$script:TriageConfig'.
 
     '$global:ToolkitRoot' is also set for modules that have not
@@ -1889,11 +1889,11 @@ function Import-TriageConfig {
     Throws a terminating error if the file is missing or a required
     key is absent.
 
-    Other code should use Get-TriageConfig, which calls this
+    Other code should use 'Get-TriageConfig', which calls this
     function automatically on first use.
 
     This function must not be listed in the module manifest
-    ( 'triage.psd1' ).
+    ('triage.psd1').
 
     .PARAMETER ToolkitRoot
     Root folder of the toolkit.  Defaults to the parent of the
@@ -1951,7 +1951,7 @@ function Import-TriageConfig {
 function Get-TriageConfig {
     <#
     .SYNOPSIS
-    Returns a setting ( or the whole configuration ) from
+    Returns a setting (or the whole configuration) from
     'TriageConfig.psd1'.
 
     .DESCRIPTION
@@ -1979,7 +1979,7 @@ function Get-TriageConfig {
     None.
 
     .OUTPUTS
-    The requested value ( type depends on the key ), or
+    The requested value (type depends on the key), or
     System.Collections.Hashtable for the full configuration.
 
     .NOTES
@@ -2079,22 +2079,22 @@ function Invoke-TriageTask {
         3.  Stops the timer and formats the elapsed time.
 
         4.  If the action did not throw, checks each path in
-            ExpectedFile ( wildcards allowed ) for at least one
+            ExpectedFile (wildcards allowed) for at least one
             non-empty file, then sets the status:
 
                 MissingOutput
-                    an expected file is missing or empty ( logged
-                    as ERROR )
+                    an expected file is missing or empty (logged
+                    as ERROR)
 
                 CompletedWithErrors
-                    errors were logged during the task ( logged
-                    as WARNING )
+                    errors were logged during the task (logged
+                    as WARNING)
 
                 OK
                     SUCCESS the output files and time are logged
                     as such
 
-        5.  Adds a record ( StartedUtc, Task, Seconds, Status ) to
+        5.  Adds a record (StartedUtc, Task, Seconds, Status) to
             '$global:TriageTimings' when that collection exists.
 
     Errors are detected by comparing '$global:TriageErrorCount' before
@@ -2111,8 +2111,8 @@ function Invoke-TriageTask {
     Script block that performs the work.
 
     If the script block declares a 'param($Paths)' block, it is invoked
-    with the resolved output paths ( an array of full paths, one element
-    per entry in ExpectedFile ).  Script blocks without that parameter
+    with the resolved output paths (an array of full paths, one element
+    per entry in ExpectedFile).  Script blocks without that parameter
     are invoked without arguments, which keeps older task definitions
     working unchanged.
 
@@ -2315,7 +2315,7 @@ function Invoke-TriageTaskList {
             'param($Paths)' to receive the resolved output paths.
 
         Files
-            Array of file names ( relative to Folder ) the task should
+            Array of file names (relative to Folder) the task should
             create.  May be empty.
 
     .PARAMETER Tasks
@@ -2410,7 +2410,7 @@ function New-TriageCopyResult {
     SourceCreatedUtc, SourceModifiedUtc, SourceAccessedUtc, Detail.
 
     .PARAMETER Source
-    Path ( or registry key ) being copied.
+    Path (or registry key) being copied.
 
     .PARAMETER Destination
     Path to which it is being copied.
@@ -2467,7 +2467,7 @@ function Invoke-TriageRawCopy {
     file APIs.
 
     Creates the destination folder if needed and runs RawCopy
-    ( verified by 'Get-TriageBinary' ) hidden and waiting for it
+    (verified by 'Get-TriageBinary') hidden and waiting for it
     to finish.
 
     RawCopy's working directory is the destination folder, so
@@ -2549,18 +2549,18 @@ function Copy-TriageFile {
 
     .DESCRIPTION
     1.  Reads the source file's size and created, modified and
-        accessed times ( UTC ) before touching it.
+        accessed times (UTC) before touching it.
 
         Returns Status 'NotFound' if the source does not exist.
 
     2.  Tries a normal copy that opens the source with read/write/delete
-        sharing ( Method 'SharedRead' ).
+        sharing (Method 'SharedRead').
 
         On success, the destination's last-write time is set to match
         the source.
 
-    3.  If that fails ( for example, an exclusive lock ), removes the
-        partial copy and tries 'Invoke-TriageRawCopy' ( Method 'RawCopy' ).
+    3.  If that fails (for example, an exclusive lock), removes the
+        partial copy and tries 'Invoke-TriageRawCopy' (Method 'RawCopy').
 
     4.  If both fail, Status is 'Locked' and Detail contains both error
         messages.
@@ -2733,11 +2733,11 @@ function Save-TriageRegistryHive {
     Exports a loaded registry hive to a file with 'reg save'.
 
     .DESCRIPTION
-    Runs the trusted reg.exe ( see 'Get-TriageBinary' ) to write a
+    Runs the trusted reg.exe (see 'Get-TriageBinary') to write a
     consolidated copy of the hive, such as HKLM\SYSTEM, to
     Destination, overwriting any existing file.
 
-    The result is OK only if reg.exe returns exit code 0 and the file
+    The result is OK only if reg.exe returns exit code '0' and the file
     exists; otherwise Status is 'Failed' and Detail holds the tool's
     output or the exception message.
 
@@ -2819,10 +2819,10 @@ function Copy-TriageFolderBackup {
 
             - locked files are skipped immediately rather than retried.
 
-    Robocopy exit codes of 8 or higher are treated as failures ( Status
-    "Failed"; Detail holds the exit code and output ).
+    Robocopy exit codes of 8 or higher are treated as failures (Status
+    "Failed"; Detail holds the exit code and output).
 
-    Otherwise the destination is scanned: Status is 'OK' if at least
+    Otherwise the destination is scanned : Status is 'OK' if at least
     one file was copied, or 'NotFound' if nothing was copied.
 
     'SizeBytes' is the total size of the copied files.
@@ -2898,8 +2898,8 @@ function Add-TriageLogLine {
     .DESCRIPTION
     Writes a single line of text to the file named by '$global:LogFile'.
 
-    Instead of opening and closing the file for every message ( as
-    Out-File -Append does ), the function opens a StreamWriter the first
+    Instead of opening and closing the file for every message (as
+    'Out-File -Append' does), the function opens a StreamWriter the first
     time it is called and keeps it in '$global:TriageLogWriter' for
     later calls.
 
@@ -2910,7 +2910,7 @@ function Add-TriageLogLine {
     is opened on the new path.
 
     The file is opened with FileMode.Append and FileShare.ReadWrite,
-    which lets the GUI read ( tail ) the log while it is being written and
+    which lets the GUI read (tail) the log while it is being written and
     lets two runspaces append to it.
 
     Text is written as UTF-8 without a byte order mark, and AutoFlush is
@@ -2939,8 +2939,8 @@ function Add-TriageLogLine {
     None.
 
     .NOTES
-    Uses these global variables: 'LogFile' ( input ), 'TriageLogWriter',
-    and 'TriageLogWriterPath' ( internal state ).
+    Uses these global variables: 'LogFile' (input), 'TriageLogWriter',
+    and 'TriageLogWriterPath' (internal state).
 
     The folder that holds the log must already exist; FileMode.Append
     creates a missing file but not a missing folder.
@@ -3042,14 +3042,14 @@ function Get-LastAccessUpdateState {
 
     .DESCRIPTION
     Reads the NtfsDisableLastAccessUpdate value under
-    HKLM\SYSTEM\CurrentControlSet\Control\FileSystem.
+    'HKLM\SYSTEM\CurrentControlSet\Control\FileSystem'.
 
     Nothing is changed on the computer.
 
     The lowest bit of the value set means last-access updates are
     disabled.
 
-    The top bit set ( a negative value when read as a signed integer )
+    The top bit set (a negative value when read as a signed integer)
     means Windows manages the setting itself; otherwise an administrator
     set it.
 
@@ -3084,7 +3084,7 @@ function Get-LastAccessUpdateState {
     Get-LastAccessUpdateState
 
     Returns the current setting, for example UpdatesEnabled = $false
-    with a Summary of 'DISABLED ( System managed )...'.
+    with a Summary of 'DISABLED (System managed)...'.
 
     .EXAMPLE
     (Get-LastAccessUpdateState).Summary
@@ -3147,7 +3147,7 @@ function Resolve-TriageModuleName {
 
     .DESCRIPTION
     'TriageConfig.psd1' is the single source of truth for module names
-    ( for example 004_Process ).
+    (for example '004_Process').
 
     Code that only knows a module's three-digit number calls this
     function to get the full name, so renaming a module in the
@@ -3210,8 +3210,8 @@ function Resolve-TriageModuleName {
 function Get-TriageScanRoots {
     <#
     .SYNOPSIS
-    Returns the existing priority folders ( from 'TriageConfig.psd1',
-    ScanFolders ) for file-hunting scans.
+    Returns the existing priority folders (from 'TriageConfig.psd1',
+    ScanFolders) for file-hunting scans.
 
     .DESCRIPTION
     Builds the list of folders that file-hunting scans search instead
@@ -3226,8 +3226,8 @@ function Get-TriageScanRoots {
 
     Only folders that exist are returned, and duplicates are removed.
 
-    Profiles with no ProfilePath ( for example, a hive that failed to
-    mount ) are skipped.
+    Profiles with no ProfilePath (for example, a hive that failed to
+    mount) are skipped.
 
     'ScanFolders.SystemExeFolders' is not part of this list; it is
     used separately for signature checks.
@@ -3259,8 +3259,8 @@ function Get-TriageScanRoots {
     Searches only the priority folders for executables.
 
     .NOTES
-    Requires user profiles to be mounted first ( '$global:TriageUserHives'
-    is filled before the collector modules run ).
+    Requires user profiles to be mounted first ('$global:TriageUserHives'
+    is filled before the collector modules run).
 
     ScanFolders paths are relative because a .psd1 data file cannot
     contain variables such as '$env:SystemDrive'.
@@ -3306,14 +3306,14 @@ function Get-ToolkitScriptHashes {
         run-triage.*
             the launcher scripts in the toolkit root
 
-        modules\*.ps*1
+        \modules\*.ps*1
             .ps1, .psm1, and .psd1 files in the modules folder
 
-        config\*.psd1
+        \config\*.psd1
             the configuration files
 
-    Each hash is computed with 'Get-StreamHash' ( SHA256 only,
-    MD5 skipped ).
+    Each hash is computed with 'Get-StreamHash' (SHA256 only,
+    MD5 skipped).
 
     Paths in the output are relative to the toolkit root.
 
