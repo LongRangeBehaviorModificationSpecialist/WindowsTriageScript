@@ -272,21 +272,21 @@ Each module writes to its own numbered folder inside the case folder. See the fu
 
 2. **002_User** -- Current user ( `whoami` ), user profiles, local users, Win32 user accounts, PowerShell console history for each user profile.
 
-3. **003_Network.**  IP configuration ( `Get-NetIPAddress`, `ipconfig /all` ), adapter configuration, established connections with owning process, full `netstat`, `Get-NetTCPConnection`, DNS cache, network locations used by each user ( MountPoints2 ), SMB shares.
+3. **003_Network** -- IP configuration ( `Get-NetIPAddress`, `ipconfig /all` ), adapter configuration, established connections with owning process, full `netstat`, `Get-NetTCPConnection`, DNS cache, network locations used by each user ( MountPoints2 ), SMB shares.
 
-4. **004_Processes.**  Running processes with command lines, SHA-256 of every running executable, services hosted by `svchost`, running services, drivers ( `driverquery`, system drivers ).
+4. **004_Processes** -- Running processes with command lines, SHA-256 of every running executable, services hosted by `svchost`, running services, drivers ( `driverquery`, system drivers ).
 
-5. **005_System.**  PnP devices and signed drivers, USB device history, logical and mapped disks, hotfixes, shadow copies, 50 newest DLLs, persistence-related registry locations ( AppCertDLLs, AppInit_DLLs, Active Setup, Winlogon values, Session Manager, shell extensions and commands, LSA packages, browser helper objects ), UAC and audit policy, boot configuration, Run-dialog history and typed paths ( per user ), Start menu data, executables under the Windows folder that are not validly signed.
+5. **005_System** -- PnP devices and signed drivers, USB device history, logical and mapped disks, hotfixes, shadow copies, 50 newest DLLs, persistence-related registry locations ( AppCertDLLs, AppInit_DLLs, Active Setup, Winlogon values, Session Manager, shell extensions and commands, LSA packages, browser helper objects ), UAC and audit policy, boot configuration, Run-dialog history and typed paths ( per user ), Start menu data, executables under the Windows folder that are not validly signed.
 
-6. **006_Prefetch.**  Metadata for Prefetch files, file listing of the Windows Temp folder and each profile's `\Roaming\` and `\Temp\` folders.
+6. **006_Prefetch** -- Metadata for Prefetch files, file listing of the Windows Temp folder and each profile's `\Roaming\` and `\Temp\` folders.
 
-7. **007_Event_Logs.**  Native `.evtx` export of the logs named under `EventLogs` ( using `wevtutil epl`, nothing is loaded into PowerShell memory ), with entry counts shown as each log is exported.
+7. **007_Event_Logs** -- Native `.evtx` export of the logs named under `EventLogs` ( using `wevtutil epl`, nothing is loaded into PowerShell memory ), with entry counts shown as each log is exported.
 
-8. **008_Firewall.**  Windows Firewall rules, Microsoft Defender preferences and exclusions, Defender support logs.
+8. **008_Firewall** -- Windows Firewall rules, Microsoft Defender preferences and exclusions, Defender support logs.
 
-9. **009_Encryption.**  BitLocker volume status and recovery protectors ( **sensitive** ).
+9. **009_Encryption** -- BitLocker volume status and recovery protectors ( ***sensitive*** ).
 
-10. **010_Internet.**  Cookies, typed URLs, Internet settings and trusted domains ( per user ), browser history, visits, search terms and downloads for every profile of every supported browser, with a summary file listing what was found.
+10. **010_Internet** -- Cookies, typed URLs, Internet settings and trusted domains ( per user ), browser history, visits, search terms and downloads for every profile of every supported browser, with a summary file listing what was found.
 
 11. **011_Raw_Artifacts**
 
