@@ -120,7 +120,7 @@ The `.gitignore` file excludes `\bin\`, `\_scratch\` and `\TESTING\` directories
 
 ## 4. Setup
 
-#### 4.1 Third-Party Tools
+### 4.1 Third-Party Tools
 
 Download these directly from their publishers and place them in `\bin\` at the root of the folder that contains `run-triage.ps1`:
 
@@ -133,7 +133,7 @@ Download these directly from their publishers and place them in `\bin\` at the r
 | `EDDv310.exe` | [Encrypted Disk Detector](https://www.magnetforensics.com/resources/encrypted-disk-detector/) |
 | `RawCopy.exe` | [RawCopy](https://www.majorgeeks.com/files/details/rawcopy.html) |
 
-#### 4.2 Trusted Copies Of Windows Utilities
+### 4.2 Trusted Copies Of Windows Utilities
 
 To avoid running executables from the computer being examined, copy these from a **known-clean machine of the same Windows build and architecture** into the `\bin\` directory:
 
@@ -155,7 +155,7 @@ Also copy each tool's resource file from `\en-US\` (for example `\en-US\netstat.
 
 Make sure you place all of the `.mui` files in a sub-directory of the `\bin\` folder.  This sub-folder needs to be named `\en-US\` or else the binaries will not work properly.
 
-#### 4.3 Build The Hash Manifest
+### 4.3 Build The Hash Manifest
 
 Every file in `\bin\` must be listed in `\bin\__hashes.json`.  At start-up the tool re-hashes each file and registers only those that match.  A missing or modified tool is refused, and the collector that needs it logs an error instead of running the target's copy.
 
@@ -165,7 +165,7 @@ Record the SHA-256 of `__hashes.json` in your SOP so you can detect tampering wi
 
 ## 5. Running The Application
 
-#### 5.1 Command Line (Recommended)
+### 5.1 Command Line (Recommended)
 
 Right-click `run-triage.cmd` and choose **Run as administrator**.
 
@@ -177,7 +177,7 @@ The launcher then:
 
 3. Passes any arguments through to `run-triage.ps1`.
 
-#### 5.2 Parameters
+### 5.2 Parameters
 
 1. `-Gui` -- Show the graphical interface.
 
@@ -226,7 +226,7 @@ run-triage.cmd -Op "Operator" -A "Agency" -CN 26-00001 -Edd -GP -Ram -Zip -Mods 
 
 Run `Get-Help .\run-triage.ps1 -full` for the full built-in help.
 
-#### 5.3 Exit Codes
+### 5.3 Exit Codes
 
 | Code | Meaning |
 | ---- | ------- |
@@ -261,7 +261,7 @@ Each module writes to its own numbered folder inside the case folder.  See the f
 
 11. **011_Raw_Artifacts**
 
-#### 6.1 Optional Captures
+### 6.1 Optional Captures
 
 | Switch | Tool | Output |
 | ------ | ---- | ------ |
@@ -271,7 +271,7 @@ Each module writes to its own numbered folder inside the case folder.  See the f
 
 Before a RAM capture the tool checks that the destination media is not FAT32 and has enough free space, and afterwards checks that a `.raw` file was actually produced.
 
-#### 6.2 User Registry Hives
+### 6.2 User Registry Hives
 
 For every local, domain, or Entra ID profile the tool finds:
 
@@ -434,7 +434,7 @@ Treat the collection drive as sensitive media.  Consider protecting it with **Bi
 
 ## 14. Development Notes
 
-#### 14.1 Adding A Collector
+### 14.1 Adding A Collector
 
 1. Write the function inside the relevant `Get-Triage<Name>Data` function.  Return data to `Write-OutputToCsv` or `Write-OutputToFile`.
 
@@ -446,7 +446,7 @@ Treat the collection drive as sensitive media.  Consider protecting it with **Bi
 
 5. Rebuild `\bin\__hashes.json` if a new binary or other file was added.
 
-#### 14.2 Quality Checks
+### 14.2 Quality Checks
 
 ```powershell
 Invoke-ScriptAnalyzer -Path . -Recurse
@@ -454,7 +454,7 @@ Test-ModuleManifest -Path .\modules\triage.psd1
 Import-PowerShellDataFile -Path .\config\TriageConfig.psd1
 ```
 
-#### 14.3 Repository Conventions
+### 14.3 Repository Conventions
 
 - Save `.ps1`, `.psm1` and `.psd1` files as UTF-8 with BOM (required for non-ASCII text in Windows PowerShell 5.1) and CRLF line endings.
 
