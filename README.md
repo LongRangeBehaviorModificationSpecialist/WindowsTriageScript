@@ -355,17 +355,17 @@ The **case folder** is named `yyyyMMdd_HHmmss_<IPv4>_<COMPUTERNAME>` and is crea
 ## 8. Logging, Hashing & Chain Of Custody
 
 
-1. **Log.**  Every message is written to `\Logs\<name>_Script.log` as `[ISO-8601 UTC] [LEVEL] <message>`.  Levels are *INFO*, *SUCCESS*, *WARNING*, and *ERROR*.  A task that finishes prints how long it took, for example `Process completed. Output saved to 'available_log_files.txt' ( 3.45 seconds )`.
+1. **Log** -- Every message is written to `\Logs\<name>_Script.log` as `[ISO-8601 UTC] [LEVEL] <message>`.  Levels are *INFO*, *SUCCESS*, *WARNING*, and *ERROR*.  A task that finishes prints how long it took, for example `Process completed. Output saved to 'available_log_files.txt' ( 3.45 seconds )`.
 
-2. **Case record.**  The `case_info.json` file stores operator, agency, case number, computer, the account that ran the tool, start time in UTC with the local offset, PowerShell version, the full command line, the options selected, and the SHA-256 of the configuration file used.
+2. **Case record** -- The `case_info.json` file stores operator, agency, case number, computer, the account that ran the tool, start time in UTC with the local offset, PowerShell version, the full command line, the options selected, and the SHA-256 of the configuration file used.
 
-3. **Evidence hashes.**  After collection, every file outside `\Logs\` and `\Hash_Results\` is hashed ( SHA-256 and MD5, one read per file ) into `\Hash_Results\<name>_hash_values.csv`.  Paths are relative to the case folder, so the CSV stays valid after the folder is copied.
+3. **Evidence hashes** -- After collection, every file outside `\Logs\` and `\Hash_Results\` is hashed ( SHA-256 and MD5, one read per file ) into `\Hash_Results\<name>_hash_values.csv`.  Paths are relative to the case folder, so the CSV stays valid after the folder is copied.
 
-4. **Closing the log.**  The log is then closed, and nothing more is written to it.  `final_hashes.csv` records the SHA-256 of every file in `\Logs\` and of the evidence hash CSV.
+4. **Closing the log** -- The log is then closed, and nothing more is written to it.  `final_hashes.csv` records the SHA-256 of every file in `\Logs\` and of the evidence hash CSV.
 
-5. **Archive.**  With `-Archive`, the case folder is zipped ( without the `\Ram_Capture\` directory ), re-opened to confirm the entry count, and hashed into `<name>.zip.sha256`.
+5. **Archive** -- With `-Archive`, the case folder is zipped ( without the `\Ram_Capture\` directory ), re-opened to confirm the entry count, and hashed into `<name>.zip.sha256`.
 
-6. **Record two values.**  The tool prints the SHA-256 of `final_hashes.csv` and of the zip when it finishes.  ***Write both in your case notes.***  To verify later, hash each file listed in the CSV and compare it with the recorded value.
+6. **Record two values** -- The tool prints the SHA-256 of `final_hashes.csv` and of the zip when it finishes.  ***Write both in your case notes.***  To verify later, hash each file listed in the CSV and compare it with the recorded value.
 
 
 ## 9. Configuration
@@ -373,21 +373,21 @@ The **case folder** is named `yyyyMMdd_HHmmss_<IPv4>_<COMPUTERNAME>` and is crea
 
 Shared settings are in `\config\TriageConfig.psd1` and are read through `Get-TriageConfig`.  The file is a PowerShell **data file** : it can contain only literal values (strings, numbers, `$true`, `$false`, `$null`, arrays and hashtables).  Variables such as `$PSScriptRoot` or `$env:...` are not allowed and cause the tool to exit with code `2`.
 
-1. `SchemaVersion` : Version of the configuration layout.
+1. `SchemaVersion`  :  Version of the configuration layout.
 
-2. `Branding` : Tool name, author, and last-updated date shown in the banner.
+2. `Branding`  :  Tool name, author, and last-updated date shown in the banner.
 
-3. `Modules` : Module names, in run order.
+3. `Modules`  :  Module names, in run order.
 
-4. `Binaries` : Tool name to path ( relative to the toolkit root ).
+4. `Binaries`  :  Tool name to path ( relative to the toolkit root ).
 
-5. `Defaults` : `ScratchFolder`, `HashIncludeMd5`, `ArchiveExcludeFolders`, `TimestampFormat`.
+5. `Defaults`  :  `ScratchFolder`, `HashIncludeMd5`, `ArchiveExcludeFolders`, `TimestampFormat`.
 
-6. `ExecutableFileTypes` : File patterns used by the executable searches.
+6. `ExecutableFileTypes`  :  File patterns used by the executable searches.
 
-7. `EventLogs` : List of log channel names to export. File names are derived from the channel name.
+7. `EventLogs`  :  List of log channel names to export. File names are derived from the channel name.
 
-8. `Browsers` : Browser name, type ( `Chromium` or `Firefox` ) and profile root.
+8. `Browsers`  :  Browser name, type ( `Chromium` or `Firefox` ) and profile root.
 
 The loader adds `ToolkitRoot`, the full binary paths, and the SHA-256 of the configuration file itself.
 
@@ -397,15 +397,15 @@ The loader adds `ToolkitRoot`, the full binary paths, and the SHA-256 of the con
 
 The tool is designed to change as little as possible, but running any program changes a live system.  Document these in your case notes :
 
-1. **PowerShell history.**  Launching from `run-triage.cmd` keeps the launch command out of PSReadLine history.  As a safety net the script also turns off history saving for its own session.
+1. **PowerShell history** -- Launching from `run-triage.cmd` keeps the launch command out of PSReadLine history.  As a safety net the script also turns off history saving for its own session.
 
-2. **Profiles.**  `-NoProfile` stops the target's PowerShell profile scripts from running.
+2. **Profiles** -- `-NoProfile` stops the target's PowerShell profile scripts from running.
 
-3. **PsInfo EULA.**  `PsInfo.exe -accepteula` creates `\HKCU\Software\Sysinternals\PsInfo\EulaAccepted` for the account running the tool.
+3. **PsInfo EULA** -- `PsInfo.exe -accepteula` creates `\HKCU\Software\Sysinternals\PsInfo\EulaAccepted` for the account running the tool.
 
-4. **Temporary hives.**  Logged-off users' hive copies are loaded briefly under `\HKU\TRIAGE_<SID>` from a working copy in `\_scratch\` on the toolkit drive, then unloaded and deleted.
+4. **Temporary hives** -- Logged-off users' hive copies are loaded briefly under `\HKU\TRIAGE_<SID>` from a working copy in `\_scratch\` on the toolkit drive, then unloaded and deleted.
 
-5. **Execution artifacts.**  `powershell.exe` and each tool run from `\bin\` leave the usual traces ( e.g., Prefetch, Amcache, ShimCache, event logs ).
+5. **Execution artifacts** -- `powershell.exe` and each tool run from `\bin\` leave the usual traces ( e.g., Prefetch, Amcache, ShimCache, event logs ).
 
 6. `reg save` of `SAM` and `SECURITY` will probably trip EDR.  It matches the classic credential-dumping pattern and may also appear in the Security log if object auditing is on.  Tell whoever runs the endpoint protection before a live collection.  These files, and the copies from `SystemHives`, contain password hashes, so treat the case folder as sensitive.
 
@@ -421,7 +421,7 @@ The tool is designed to change as little as possible, but running any program ch
 
 12. History is copied twice.  The `010_Internet` module copies browser History to query it, and `BrowserDatabases` keeps an untouched copy.
 
-13. **GUI.**  The new module has no checkbox yet, so GUI runs skip it until you add one in `GuiMain.psm1`.  This is also a natural place to wire the unimplemented options ( copy registry hives, Prefetch, NTUSER.DAT, SRUDB ).
+13. **GUI** -- The new module has no checkbox yet, so GUI runs skip it until you add one in `GuiMain.psm1`.  This is also a natural place to wire the unimplemented options ( copy registry hives, Prefetch, NTUSER.DAT, SRUDB ).
 
 
 ## 11. Sensitive Data
@@ -468,14 +468,14 @@ Treat the collection drive as sensitive media.  Consider protecting it with **Bi
 
 | Symptom | Likely Cause And Fix |
 | ------- | -------------------- |
-| `CRITICAL: cannot load the triage module` | Read the message.  A missing name means it is not listed in `FunctionsToExport` in `triage.psd1`.  A message about a dynamic expression means `\config\TriageConfig.psd1` contains a variable. |
+| `CRITICAL  :  cannot load the triage module` | Read the message.  A missing name means it is not listed in `FunctionsToExport` in `triage.psd1`.  A message about a dynamic expression means `\config\TriageConfig.psd1` contains a variable. |
 | `Configuration file ... is missing the required key` | `\config\TriageConfig.psd1` is missing `Modules`, `Binaries`, or `Defaults`. |
 | `... is missing from \bin\ or failed its hash check` | The file is not in `\bin\`, or it changed since `__hashes.json` was built.  Re-copy it, or rebuild the manifest if the change was intended. |
 | Exit code 2 from `run-triage.cmd` | Not run as administrator, or an unattended run is missing `-Operator` or `-CaseNumber`. |
 | Exit code 1 | Search the log for `[ERROR]`. |
 | `The process cannot access the file ... .DAT` | A hive from an interrupted run is still loaded.  Run `reg query HKU \| findstr TRIAGE_` and `reg unload HKU\<name>`, or just run the tool again ( it unloads leftovers at start ).  Run from a local folder, not a cloud-synced one. |
 | The tool seems to hang in the Internet module | A call to `sqlite3.exe` has no arguments and is waiting at its prompt.  Type `.quit`.  Calls must pass the database and query as arguments and use `-batch`. |
-| An event log shows **No data was found** | The log exists but is empty.  This is informational, not an error. |
+| An event log shows **No data was found** | The log exists but is empty.  This is informational, *not* an error. |
 | A usage screen from `net` appears | The trusted `net.exe` could not run.  Copy `net1.exe` into `\bin\` (and its `.mui` file into `\bin\en-US\`) and rebuild the manifest. |
 
 
