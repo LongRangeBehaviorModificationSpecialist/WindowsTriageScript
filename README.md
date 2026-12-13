@@ -5,11 +5,11 @@ A PowerShell toolkit for fast, live triage of a Windows computer.  It is run fro
 
 **Legal notice.**
 
-    Use this tool only with lawful authority ( a warrant, valid consent, or agency policy ).  Validate it on a test system before using it on a live case. The examiner is responsible for documenting its use.
+Use this tool only with lawful authority ( a warrant, valid consent, or agency policy ).  Validate it on a test system before using it on a live case. The examiner is responsible for documenting its use.
 
 **Important.**
 
-    Do not open the collected files on the target computer.  Move the collection drive to a forensic workstation first.
+Do not open the collected files on the target computer.  Move the collection drive to a forensic workstation first.
 
 
 ## Contents
