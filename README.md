@@ -116,7 +116,7 @@ Do not open the collected files on the target computer.  Move the collection dri
 |   |-- Invoke_EDD.psm1            "  "
 |   |-- Get_FileHashes.psm1        File Hashing
 |   |-- Get_CaseArchive.psm1       Archiving
-|-- bin/                           Third-party and trusted binaries ( not stored in git )
+|-- bin\                           Third-party and trusted binaries ( not stored in git )
 |-- _scratch\                      Temporary working folder ( created and removed automatically )
 |-- Get_BinaryFileHashes.ps1       File that hashes files in the \bin\ folder and creates the .json file
 |-- LICENSE
