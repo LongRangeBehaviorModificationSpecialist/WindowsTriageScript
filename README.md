@@ -74,7 +74,7 @@ A PowerShell toolkit for fast, live triage of a Windows computer.  It is run fro
 
 3. Privileges -- Local Administrator (the tool exits with code 2 otherwise).
 
-4. Collection drive -- NTFS or exFAT.  Do not use FAT32 -- the 4 GB file limit breaks RAM images.  When capturing RAM, free space should exceed installed RAM by about 10 percent.
+4. Collection drive -- Formatted with the NTFS or exFAT file system.  Do not use FAT32 -- the 4 GB file limit breaks RAM images.  When capturing RAM, free space should exceed installed RAM by about 10 percent.
 
 5. Binaries -- The files listed in [Setup](#4-setup), placed in the `\bin\` directory.
 
