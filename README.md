@@ -301,7 +301,7 @@ The **case folder** is named `yyyyMMdd_HHmmss_<IPv4>_<COMPUTERNAME>` and is crea
 |-- 009_Encryption\             "  "
 |-- 010_Internet\               "  "
 |-- 011_Raw_Artifacts\          "  "
-|-- EDD\                        ( if selected )
+|-- EDD\                        (if selected)
 |-- Logs\
 |   |-- <name>_Script.log       UTC log of everything the tool did
 |   |-- task_timings.csv        Time taken by each task
@@ -318,7 +318,7 @@ The **case folder** is named `yyyyMMdd_HHmmss_<IPv4>_<COMPUTERNAME>` and is crea
 
 ## 8. Logging, Hashing & Chain Of Custody
 
-1. **Log** -- Every message is written to `\Logs\<name>_Script.log` as `[ISO-8601 UTC] [LEVEL] <message>`.  Levels are *INFO*, *SUCCESS*, *WARNING*, and *ERROR*.  A task that finishes prints how long it took, for example `Process completed. Output saved to 'available_log_files.txt' (3.45 seconds)`.
+1. **Log** -- Every message is written to `\Logs\<name>_Script.log` as `[ISO-8601 UTC] [LEVEL] <message>`.  Levels are *INFO*, *SUCCESS*, *WARNING*, and *ERROR*.  A task that finishes prints how long it took, for example : `Process completed. Output saved to 'available_log_files.txt' (3.45 seconds)`.
 
 2. **Case record** -- The `case_info.json` file stores operator, agency, case number, computer, the account that ran the tool, start time in UTC with the local offset, PowerShell version, the full command line, the options selected, and the SHA-256 of the configuration file used.
 
@@ -342,7 +342,7 @@ Shared settings are in `\config\TriageConfig.psd1` and are read through `Get-Tri
 
 4. `Binaries` -- Tool name to path (relative to the toolkit root).
 
-5. `Defaults` -- `ScratchFolder`, `HashIncludeMd5`, `ArchiveExcludeFolders`, `TimestampFormat`.
+5. `Defaults` -- `ScratchFolder`, `HashIncludeMd5`, `ArchiveExcludeFolders`, and `TimestampFormat`.
 
 6. `ExecutableFileTypes` -- File patterns used by the executable searches.
 
@@ -356,31 +356,31 @@ The loader adds `ToolkitRoot`, the full binary paths, and the SHA-256 of the con
 
 The tool is designed to change as little as possible, but running any program changes a live system.  Document these in your case notes:
 
-1. **PowerShell history** -- Launching from `run-triage.cmd` keeps the launch command out of PSReadLine history.  As a safety net the script also turns off history saving for its own session.
+  1. **PowerShell history** -- Launching from `run-triage.cmd` keeps the launch command out of PSReadLine history.  As a safety net the script also turns off history saving for its own session.
 
-2. **Profiles** -- `-NoProfile` stops the target's PowerShell profile scripts from running.
+  2. **Profiles** -- `-NoProfile` stops the target's PowerShell profile scripts from running.
 
-3. **PsInfo EULA** -- `PsInfo.exe -accepteula` creates `\HKCU\Software\Sysinternals\PsInfo\EulaAccepted` for the account running the tool.
+  3. **PsInfo EULA** -- `PsInfo.exe -accepteula` creates `\HKCU\Software\Sysinternals\PsInfo\EulaAccepted` for the account running the tool.
 
-4. **Temporary hives** -- Logged-off users' hive copies are loaded briefly under `\HKU\TRIAGE_<SID>` from a working copy in `\_scratch\` on the toolkit drive, then unloaded and deleted.
+  4. **Temporary hives** -- Logged-off users' hive copies are loaded briefly under `\HKU\TRIAGE_<SID>` from a working copy in `\_scratch\` on the toolkit drive, then unloaded and deleted.
 
-5. **Execution artifacts** -- `powershell.exe` and each tool run from `\bin\` leave the usual traces (e.g., Prefetch, Amcache, ShimCache, event logs).
+  5. **Execution artifacts** -- `powershell.exe` and each tool run from `\bin\` leave the usual traces (e.g., Prefetch, Amcache, ShimCache, event logs).
 
-6. `reg save` of `SAM` and `SECURITY` will probably trip EDR.  It matches the classic credential-dumping pattern and may also appear in the Security log if object auditing is on.  Tell whoever runs the endpoint protection before a live collection.  These files, and the copies from `SystemHives`, contain password hashes, so treat the case folder as sensitive.
+  6. `reg save` of `SAM` and `SECURITY` will probably trip EDR.  It matches the classic credential-dumping pattern and may also appear in the Security log if object auditing is on.  Tell whoever runs the endpoint protection before a live collection.  These files, and the copies from `SystemHives`, contain password hashes, so treat the case folder as sensitive.
 
-7. `reg save` is a consolidated export, not the same bytes as the file on disk.  The on-disk copy with `.LOG1`/`.LOG2` (via RawCopy) is the higher-fidelity one, which is why both are collected.
+  7. `reg save` is a consolidated export, not the same bytes as the file on disk.  The on-disk copy with `.LOG1`/`.LOG2` (via RawCopy) is the higher-fidelity one, which is why both are collected.
 
-8. Shared-read copies of live databases can be inconsistent.  SRUM and browser databases may be mid-write when copied.  The manifest's `Method` column shows which files were copied that way.
+  8. Shared-read copies of live databases can be inconsistent.  SRUM and browser databases may be mid-write when copied.  The manifest's `Method` column shows which files were copied that way.
 
-9. `$MFT` and `$UsnJrnl:$J` can be large (hundreds of MB to several GB).  The free-space check and the `\011_Raw_Artifacts\NTFS` zip exclusion above cover the disk side.  Both go through RawCopy only.  I haven't confirmed how it writes the sparse `$J` stream, so check the output size on a lab VM.
+  9. `$MFT` and `$UsnJrnl:$J` can be large (hundreds of MB to several GB).  The free-space check and the `\011_Raw_Artifacts\NTFS` zip exclusion above cover the disk side.  Both go through RawCopy only.  I haven't confirmed how it writes the sparse `$J` stream, so check the output size on a lab VM.
 
-10. Defender quarantine could contains live malware, in an obfuscated form.  Keep it away from other people's machines, and expect antivirus on your workstation to react to it.  The `robocopy /B` approach relies on the backup privilege that an elevated administrator token holds.  Confirm on a lab VM that the Quarantine folder actually copies.
+  10. Defender quarantine could contains live malware, in an obfuscated form.  Keep it away from other people's machines, and expect antivirus on your workstation to react to it.  The `robocopy /B` approach relies on the backup privilege that an elevated administrator token holds.  Confirm on a lab VM that the Quarantine folder actually copies.
 
-11. Reading files can update last-access times on volumes where that tracking is turned on.  The manifest records the source's times first, but add it to your footprint notes.
+  11. Reading files can update last-access times on volumes where that tracking is turned on.  The manifest records the source's times first, but add it to your footprint notes.
 
-12. History is copied twice.  The `010_Internet` module copies browser History to query it, and `BrowserDatabases` keeps an untouched copy.
+  12. History is copied twice.  The `010_Internet` module copies browser History to query it, and `BrowserDatabases` keeps an untouched copy.
 
-13. **GUI** -- The new module has no checkbox yet, so GUI runs skip it until you add one in `GuiMain.psm1`.  This is also a natural place to wire the unimplemented options (copy registry hives, Prefetch, NTUSER.DAT, and SRUDB).
+  13. **GUI** -- The new module has no checkbox yet, so GUI runs skip it until you add one in `GuiMain.psm1`.  This is also a natural place to wire the unimplemented options (copy registry hives, Prefetch, NTUSER.DAT, and SRUDB).
 
 ## 11. Sensitive Data
 
