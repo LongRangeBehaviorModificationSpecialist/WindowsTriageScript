@@ -356,15 +356,15 @@ The loader adds `ToolkitRoot`, the full binary paths, and the SHA-256 of the con
 
 The tool is designed to change as little as possible, but running any program changes a live system.  Document these in your case notes:
 
-  1. **PowerShell history** -- Launching from `run-triage.cmd` keeps the launch command out of PSReadLine history.  As a safety net the script also turns off history saving for its own session.
+    1. **PowerShell history** -- Launching from `run-triage.cmd` keeps the launch command out of PSReadLine history.  As a safety net the script also turns off history saving for its own session.
 
-  2. **Profiles** -- `-NoProfile` stops the target's PowerShell profile scripts from running.
+    2. **Profiles** -- `-NoProfile` stops the target's PowerShell profile scripts from running.
 
-  3. **PsInfo EULA** -- `PsInfo.exe -accepteula` creates `\HKCU\Software\Sysinternals\PsInfo\EulaAccepted` for the account running the tool.
+    3. **PsInfo EULA** -- `PsInfo.exe -accepteula` creates `\HKCU\Software\Sysinternals\PsInfo\EulaAccepted` for the account running the tool.
 
-  4. **Temporary hives** -- Logged-off users' hive copies are loaded briefly under `\HKU\TRIAGE_<SID>` from a working copy in `\_scratch\` on the toolkit drive, then unloaded and deleted.
+    4. **Temporary hives** -- Logged-off users' hive copies are loaded briefly under `\HKU\TRIAGE_<SID>` from a working copy in `\_scratch\` on the toolkit drive, then unloaded and deleted.
 
-  5. **Execution artifacts** -- `powershell.exe` and each tool run from `\bin\` leave the usual traces (e.g., Prefetch, Amcache, ShimCache, event logs).
+    5. **Execution artifacts** -- `powershell.exe` and each tool run from `\bin\` leave the usual traces (e.g., Prefetch, Amcache, ShimCache, event logs).
 
   6. `reg save` of `SAM` and `SECURITY` will probably trip EDR.  It matches the classic credential-dumping pattern and may also appear in the Security log if object auditing is on.  Tell whoever runs the endpoint protection before a live collection.  These files, and the copies from `SystemHives`, contain password hashes, so treat the case folder as sensitive.
 
