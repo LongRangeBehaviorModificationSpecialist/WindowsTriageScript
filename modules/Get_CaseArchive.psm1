@@ -6,7 +6,7 @@ function Invoke-CaseArchive {
 
     .DESCRIPTION
     Creates '<results folder name>.zip' in the folder that contains the
-    results folder ( so the archive is not inside the data it holds ).
+    results folder (so the archive is not inside the data it holds).
 
     Every file under the results folder is added, except files under the
     folders listed in ExcludeFolders, using optimal compression.
@@ -16,7 +16,7 @@ function Invoke-CaseArchive {
 
     The function refuses to run if the ZIP already exists.
 
-    A file that cannot be added ( for example, one that is locked ) is
+    A file that cannot be added (for example, one that is locked) is
     reported as an error and skipped; the rest of the archive is still
     built.
 
@@ -30,7 +30,7 @@ function Invoke-CaseArchive {
     The sidecar is outside the archive so that it can be used to check
     the archive.
 
-    Run this after the log has been closed and hashed ( 'Close-TriageLog' ),
+    Run this after the log has been closed and hashed ('Close-TriageLog'),
     so the archived log is final.
 
     Messages are shown on screen only, not added to the log, for the same
@@ -40,8 +40,8 @@ function Invoke-CaseArchive {
     Path of the case results folder to archive.  It must exist.
 
     .PARAMETER ExcludeFolders
-    Folders to leave out, given relative to the results folder ( for
-    example 'Ram_Capture' ).
+    Folders to leave out, given relative to the results folder (for
+    example 'Ram_Capture').
 
     A file is skipped when its path starts with one of these folders.
 
