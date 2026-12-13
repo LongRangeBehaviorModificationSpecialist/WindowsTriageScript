@@ -99,7 +99,7 @@ Do not open the collected files on the target computer.  Move the collection dri
 |   |-- triage.psd1                Module manifest
 |   |-- triage.psm1                Orchestrator ( Invoke-DfirTriageScan )
 |   |-- functions.psm1             Shared helpers ( logging, config, hashing
-|                                  helpers, registry, hives )
+|   |                              helpers, registry, hives )
 |   |-- GuiMain.psm1               GUI
 |   |-- 001_Device.psm1            Collection modules
 |   |-- 002_Users.psm1             "  "
