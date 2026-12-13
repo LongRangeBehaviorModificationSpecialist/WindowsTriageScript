@@ -204,7 +204,7 @@ The launcher then:
 ### 5.2 Parameters
 
 
-1. `-Gui` : Show the graphical interface.
+1. `-Gui`  :  Show the graphical interface.
 
 2. `-Operator` | `-Op` : Examiner name recorded in the log and `case_info.json`.
 
