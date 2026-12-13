@@ -191,7 +191,7 @@ The launcher then:
 
 6. `-RunEdd` | `-Edd` -- Run Encrypted Disk Detector.
 
-7. `-GetProcesses` | `-GP` -- Run Magnet Process Capture.
+7. `-GetProcesses` | `-Proc` -- Run Magnet Process Capture.
 
 8. `-CaptureRam` | `-Ram` -- Run Magnet RAM Capture.
 
@@ -208,7 +208,7 @@ The launcher then:
 | `-CaseNumber`   | `-CN`   |
 | `-Modules`      | `-Mods` |
 | `-RunEdd`       | `-Edd`  |
-| `-GetProcesses` | `-GP`   |
+| `-GetProcesses` | `-Proc` |
 | `-CaptureRam`   | `-Ram`  |
 | `-Archive`      | `-Zip`  |
 | `-OutputRoot`   | `-Out`  |
@@ -218,10 +218,10 @@ The launcher then:
 ```bat
 run-triage.cmd
 run-triage.cmd -Gui
-run-triage.cmd -Operator "SA John Doe" -Agency "Example PD" -CaseNumber "2026-12345" -RunEdd -CaptureRam -Archive -RunEdd -Modules [<Modules>]
+run-triage.cmd -Operator 'SA John Doe' -Agency 'Example PD' -CaseNumber '2026-12345' -RunEdd -CaptureRam -GetProcesses -Archive -Modules [<Modules>]
 
 # Using the parameter aliases:
-run-triage.cmd -Op "Operator" -A "Agency" -CN 26-00001 -Edd -GP -Ram -Zip -Mods "001","005"
+run-triage.cmd -Op 'SA John Doe' -A 'Example PD' -CN 26-00001 -Edd -Proc -Ram -Zip -Mods '001','005'
 ```
 
 Run `Get-Help .\run-triage.ps1 -full` for the full built-in help.
@@ -424,7 +424,7 @@ Treat the collection drive as sensitive media.  Consider protecting it with **Bi
 | ------- | -------------------- |
 | `CRITICAL : cannot load the triage module` | Read the message.  A missing name means it is not listed in `FunctionsToExport` in `triage.psd1`.  A message about a dynamic expression means `\config\TriageConfig.psd1` contains a variable. |
 | `Configuration file ... is missing the required key` | `\config\TriageConfig.psd1` is missing `Modules`, `Binaries`, or `Defaults`. |
-| `... is missing from \bin\ or failed its hash check` | The file is not in `\bin\`, or it changed since `__hashes.json` was built.  Re-copy it, or rebuild the manifest if the change was intended. |
+| `<File> is missing from \bin\ or failed its hash check` | The file is not in `\bin\`, or it changed since `__hashes.json` was built.  Re-copy it, or rebuild the manifest if the change was intended. |
 | Exit code 2 from `run-triage.cmd` | Not run as administrator, or an unattended run is missing `-Operator` or `-CaseNumber`. |
 | Exit code 1 | Search the log for `[ERROR]`. |
 | `The process cannot access the file ... .DAT` | A hive from an interrupted run is still loaded.  Run `reg query HKU \| findstr TRIAGE_` and `reg unload HKU\<name>`, or just run the tool again ( it unloads leftovers at start ).  Run from a local folder, not a cloud-synced one. |
