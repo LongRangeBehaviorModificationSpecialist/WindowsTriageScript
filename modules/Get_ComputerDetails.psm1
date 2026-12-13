@@ -7,34 +7,43 @@ function Get-ComputerDetails {
     .DESCRIPTION
     Queries these CIM classes: Win32_OperatingSystem,
     Win32_ComputerSystem, Win32_BIOS, the first Win32_Processor,
-    and SoftwareLicensingProduct ( the Windows product that has a partial
-    product key ).
+    and SoftwareLicensingProduct (the Windows product that has a partial
+    product key).
 
     Their properties are merged into one record; when two classes share
     a property name, the first one read is kept.
 
     The function then adds or converts some values:
+
         DateScanned
             The current time in UTC, in ISO 8601 form
+
         CurrentTimeZone
             Converted from minutes to hours
+
         DomainRole
             Converted from a number to a name, such as
             'MemberWorkstation'
+
         BiosVersion
             Joined into one string, with ' | ' between items
+
         UpTime
             Days:Hours:Minutes:Seconds since the last boot
+
         MinimumPasswordLength
             Read from 'net accounts' (a verified copy from the bin
             folder)
+
         USBStorageLock
             The Start value of the USBStor service; '4' normally means
             USB storage is disabled, '3' means it is allowed.  $null if
             the key is missing
+
         LicenseType and LicenseStatus
             From the Windows licensing record; status is shown as a name,
             such as Licensed or OOTGrace.
+
         BIOS date, vendor, and serial number.
 
     The result is a single object with about 80 properties in a fixed
