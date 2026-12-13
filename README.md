@@ -301,7 +301,7 @@ Before a RAM capture the tool checks that the destination media is not FAT32 and
 ### 6.2 User Registry Hives
 
 
-For every local, domain or Entra ID profile the tool finds:
+For every local, domain, or Entra ID profile the tool finds:
 
 - **Logged-on user :**  the live hive under `HKEY_USERS/<SID>` is read, and a snapshot is saved with `reg save`.
 
