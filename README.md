@@ -268,9 +268,9 @@ Run `Get-Help .\run-triage.ps1 -full` for the full built-in help.
 
 Each module writes to its own numbered folder inside the case folder. See the functions in each `.psm1` for the complete list.
 
-1. **001_Device.**  Computer details ( OS, install and boot dates, time zone, BIOS, domain role, license status, minimum password length, USB storage setting ), PsInfo output,`Get-ComputerInfo`, `systeminfo`, hardware information, disk partitions, start-up programs ( machine and per-user Run keys ), full file listing of the system drive with timestamps.
+1. **001_Device** -- Computer details ( OS, install and boot dates, time zone, BIOS, domain role, license status, minimum password length, USB storage setting ), PsInfo output,`Get-ComputerInfo`, `systeminfo`, hardware information, disk partitions, start-up programs ( machine and per-user Run keys ), full file listing of the system drive with timestamps.
 
-2. **002_User.**  Current user ( `whoami` ), user profiles, local users, Win32 user accounts, PowerShell console history for each user profile.
+2. **002_User** -- Current user ( `whoami` ), user profiles, local users, Win32 user accounts, PowerShell console history for each user profile.
 
 3. **003_Network.**  IP configuration ( `Get-NetIPAddress`, `ipconfig /all` ), adapter configuration, established connections with owning process, full `netstat`, `Get-NetTCPConnection`, DNS cache, network locations used by each user ( MountPoints2 ), SMB shares.
 
