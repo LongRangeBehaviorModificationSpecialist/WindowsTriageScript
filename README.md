@@ -44,7 +44,7 @@ A PowerShell toolkit for fast, live triage of a Windows computer.  It is run fro
 
 ## 1. Features
 
-- Eleven collection modules (*device*, *users*, *network*, *processes*, *system*, *prefetch*, *event logs*, *firewall*, *encryption*, *internet*, and *raw artifacts*) that can be run all together or selected individually.
+- Eleven collection modules (**Device**, **Users**, **Network**, **Processes**, **System**, **Prefetch**, **Event Logs**, **Firewall**, **Encryption**, **Internet**, and **Raw Artifacts**) that can be run all together or selected individually.
 
 - Optional captures using third-party tools -- **Encrypted Disk Detector**, **Magnet Process Capture**, and **Magnet RAM Capture**.
 
