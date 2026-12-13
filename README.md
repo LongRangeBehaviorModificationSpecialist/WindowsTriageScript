@@ -60,7 +60,7 @@ A PowerShell toolkit for fast, live triage of a Windows computer.  It is run fro
 
 - Meaningful exit codes for automation.
 
-- Trusted-binary checks : tools in `/bin/` are verified against a SHA-256 manifest and refused if they do not match.
+- Trusted-binary checks : tools in `\bin\` are verified against a SHA-256 manifest and refused if they do not match.
 
 - UTC timestamps in a single log file.
 
@@ -82,16 +82,16 @@ A PowerShell toolkit for fast, live triage of a Windows computer.  It is run fro
 
 4. Collection drive : NTFS or exFAT.  Do not use FAT32 ( 4 GB file limit breaks RAM images ).  When capturing RAM, free space should exceed installed RAM by about 10 percent.
 
-5. Binaries : The files listed in [Setup](#4-setup), placed in the `/bin/` directory.
+5. Binaries : The files listed in [Setup](#4-setup), placed in the `\bin\` directory.
 
 
 ## 3. Folder Layout
 
 
 ```
-WindowsTriageScript/
+\WindowsTriageScript\
 |-- run-triage.cmd                 Launcher ( recommended )
-|-- run-triage.ps1                 Entry point: console, unattended and GUI modes
+|-- run-triage.ps1                 Entry point : console, unattended and GUI modes
 |-- config/
 |   |-- TriageConfig.psd1          Shared settings ( module list, binaries, event logs, browsers, defaults )
 |-- modules/
@@ -117,14 +117,14 @@ WindowsTriageScript/
 |   |-- Get_FileHashes.psm1        File Hashing
 |   |-- Get_CaseArchive.psm1       Archiving
 |-- bin/                           Third-party and trusted binaries ( not stored in git )
-|-- _scratch/                      Temporary working folder ( created and removed automatically )
-|-- Get_BinaryFileHashes.ps1       File that hashes files in the /bin/ folder and creates the .json file
+|-- _scratch\                      Temporary working folder ( created and removed automatically )
+|-- Get_BinaryFileHashes.ps1       File that hashes files in the \bin\ folder and creates the .json file
 |-- LICENSE
 |-- README.md
 -----------------------------------
 ```
 
-The `.gitignore` file excludes /`bin/`, `/_scratch/` and `/TESTING/` directories.
+The `.gitignore` file excludes `\bin\`, `\_scratch\` and `\TESTING\` directories.
 
 
 ## 4. Setup
@@ -133,22 +133,22 @@ The `.gitignore` file excludes /`bin/`, `/_scratch/` and `/TESTING/` directories
 ### 4.1 Third-Party Tools
 
 
-Download these directly from their publishers and place them in `/bin/` at the root of the folder that contains `run-triage.ps1`:
+Download these directly from their publishers and place them in `\bin\` at the root of the folder that contains `run-triage.ps1`:
 
-| File                                                    | Source                                                                                        |
-| ------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `sqlite3.exe` ( from `sqlite-tools-win-x64-3530100.zip` ) | [SQLite](https://sqlite.org/)                                                                 |
-| `PsInfo.exe` ( from Sysinternals Suite )                  | [PsInfo](https://learn.microsoft.com/en-us/sysinternals/downloads/psinfo)                     |
-| `MagnetRAMCapture.exe`                                  | [Magnet RAM Capture](https://www.magnetforensics.com/resources/magnet-ram-capture/)           |
-| `MagnetProcessCapture.exe`                              | [Magnet Process Capture](https://www.magnetforensics.com/resources/magnet-process-capture/)   |
-| `EDDv310.exe`                                           | [Encrypted Disk Detector](https://www.magnetforensics.com/resources/encrypted-disk-detector/) |
-| `RawCopy.exe`                                           | [RawCopy](https://www.majorgeeks.com/files/details/rawcopy.html)                              |
+| File | Source |
+| ---- | ------ |
+| `sqlite3.exe` ( from `sqlite-tools-win-x64-3530100.zip` ) | [SQLite](https://sqlite.org/) |
+| `PsInfo.exe` ( from Sysinternals Suite ) | [PsInfo](https://learn.microsoft.com/en-us/sysinternals/downloads/psinfo) |
+| `MagnetRAMCapture.exe` | [Magnet RAM Capture](https://www.magnetforensics.com/resources/magnet-ram-capture/) |
+| `MagnetProcessCapture.exe` | [Magnet Process Capture](https://www.magnetforensics.com/resources/magnet-process-capture/) |
+| `EDDv310.exe` | [Encrypted Disk Detector](https://www.magnetforensics.com/resources/encrypted-disk-detector/) |
+| `RawCopy.exe` | [RawCopy](https://www.majorgeeks.com/files/details/rawcopy.html) |
 
 
 ### 4.2 Trusted Copies Of Windows Utilities
 
 
-To avoid running executables from the computer being examined, copy these from a **known-clean machine of the same Windows build and architecture** into the `/bin/` directory:
+To avoid running executables from the computer being examined, copy these from a **known-clean machine of the same Windows build and architecture** into the `\bin\` directory:
 
 - `auditpol.exe`
 - `driverquery.exe`
@@ -164,17 +164,17 @@ To avoid running executables from the computer being examined, copy these from a
 - `wevtutil.exe`
 - `whoami.exe`
 
-Also copy each tool's resource file from `/en-US/` ( for example `/en-US/netstat.exe.mui` ) if it has one.  The list is defined under `Binaries` in `/config/TriageConfig.psd1`.
+Also copy each tool's resource file from `\en-US\` ( for example `\en-US\netstat.exe.mui` ) if it has one.  The list is defined under `Binaries` in `\config\TriageConfig.psd1`.
 
-Make sure you place all of the `.mui` files in a sub-directory of the `/bin/` folder.  This sub-folder needs to be named `/en-US/` or else the binaries will not work properly.
+Make sure you place all of the `.mui` files in a sub-directory of the `\bin\` folder.  This sub-folder needs to be named `\en-US\` or else the binaries will not work properly.
 
 
 ### 4.3 Build The Hash Manifest
 
 
-Every file in `/bin/` must be listed in `/bin/__hashes.json`.  At start-up the tool re-hashes each file and registers only those that match.  A missing or modified tool is refused, and the collector that needs it logs an error instead of running the target's copy.
+Every file in `\bin/` must be listed in `\bin\__hashes.json`.  At start-up the tool re-hashes each file and registers only those that match.  A missing or modified tool is refused, and the collector that needs it logs an error instead of running the target's copy.
 
-The helper file `Get_BinaryFilesHashes.ps1` creates the manifest.  Run it from the toolkit root after any change to `/bin/`, and make sure it writes `/bin/__hashes.json` ( the file name the loader reads ).
+The helper file `Get_BinaryFilesHashes.ps1` creates the manifest.  Run it from the toolkit root after any change to `\bin\`, and make sure it writes `\bin\__hashes.json` ( the file name the loader reads ).
 
 Record the SHA-256 of `__hashes.json` in your SOP so you can detect tampering with the manifest itself.
 
@@ -217,7 +217,7 @@ The launcher then:
 
 9. `-Archive` | `-Zip` : Create a zip of the case folder when finished.
 
-10. `-OutputRoot` | `Out` : Folder in which the case folder is created.  Default : the toolkit folder.
+10. `-OutputRoot` | `-Out` : Folder in which the case folder is created.  Default : the toolkit folder.
 
 11. The following parameters have aliases to keep the length of the command line as short as possible :
 
@@ -231,6 +231,7 @@ The launcher then:
 | `-GetProcesses` | `-GP`   |
 | `-CaptureRam`   | `-Ram`  |
 | `-Archive`      | `-Zip`  |
+| `-OutputRoot`   | `-Out`  |
 
 5. Command line examples:
 
@@ -249,12 +250,12 @@ Run `Get-Help .\run-triage.ps1 -full` for the full built-in help.
 ### 5.3 Exit Codes
 
 
-| Code | Meaning                                                                                           |
-| ---- | ------------------------------------------------------------------------------------------------- |
-| 0    | Completed with no logged errors                                                                   |
-| 1    | Completed, but at least one collector logged an ERROR (read the log)                              |
+| Code | Meaning |
+| ---- | ------- |
+| 0    | Completed with no logged errors |
+| 1    | Completed, but at least one collector logged an ERROR ( read the log ) |
 | 2    | Could not start: not administrator, bad parameters, or the module or configuration failed to load |
-| 3    | Unexpected fatal error                                                                            |
+| 3    | Unexpected fatal error |
 
 
 ## 6. What Is Collected
@@ -272,7 +273,7 @@ Each module writes to its own numbered folder inside the case folder. See the fu
 
 5. **005_System.**  PnP devices and signed drivers, USB device history, logical and mapped disks, hotfixes, shadow copies, 50 newest DLLs, persistence-related registry locations ( AppCertDLLs, AppInit_DLLs, Active Setup, Winlogon values, Session Manager, shell extensions and commands, LSA packages, browser helper objects ), UAC and audit policy, boot configuration, Run-dialog history and typed paths ( per user ), Start menu data, executables under the Windows folder that are not validly signed.
 
-6. **006_Prefetch.**  Metadata for Prefetch files, file listing of the Windows Temp folder and each profile's `/Roaming/` and `/Temp/` folders.
+6. **006_Prefetch.**  Metadata for Prefetch files, file listing of the Windows Temp folder and each profile's `\Roaming\` and `\Temp\` folders.
 
 7. **007_Event_Logs.**  Native `.evtx` export of the logs named under `EventLogs` ( using `wevtutil epl`, nothing is loaded into PowerShell memory ), with entry counts shown as each log is exported.
 
@@ -288,11 +289,11 @@ Each module writes to its own numbered folder inside the case folder. See the fu
 ### 6.1 Optional Captures
 
 
-| Switch          | Tool                                           | Output                 |
-| --------------- | ---------------------------------------------- | ---------------------- |
-| `-RunEdd`       | Encrypted Disk Detector ( `/batch` )             | `/EDD/edd_results.txt` |
-| `-GetProcesses` | Magnet Process Capture ( `/saveall` )            | `/Process_Capture/`    |
-| `-CaptureRam`   | Magnet RAM Capture ( `/accepteula /go /silent` ) | `/Ram_Capture/*.raw`   |
+| Switch | Tool | Output |
+| ------ | ---- | ------ |
+| `-RunEdd` | Encrypted Disk Detector ( `/batch` ) | `\EDD\edd_results.txt` |
+| `-GetProcesses` | Magnet Process Capture ( `/saveall` ) | `\Process_Capture\` |
+| `-CaptureRam` | Magnet RAM Capture ( `/accepteula /go /silent` ) | `\Ram_Capture\*.raw` |
 
 Before a RAM capture the tool checks that the destination media is not FAT32 and has enough free space, and afterwards checks that a `.raw` file was actually produced.
 
@@ -304,9 +305,9 @@ For every local, domain or Entra ID profile the tool finds:
 
 - **Logged-on user :**  the live hive under `HKEY_USERS/<SID>` is read, and a snapshot is saved with `reg save`.
 
-- **Logged-off user :**  `NTUSER.DAT` and its `.LOG1` / `.LOG2` files are copied unchanged into `Registry_Hives/<SID>/`.
+- **Logged-off user :**  `NTUSER.DAT` and its `.LOG1` / `.LOG2` files are copied unchanged into `\Registry_Hives\<SID><`.
 
-A **working copy** is loaded temporarily as `HKU/TRIAGE_<SID>`, read, and unloaded.  The original is never loaded.
+A **working copy** is loaded temporarily as `\HKU\TRIAGE_<SID>`, read, and unloaded.  The original is never loaded.
 
 Registry results from these hives include the user name and SID in every row.
 
@@ -317,29 +318,29 @@ Registry results from these hives include the user name and SID in every row.
 The **case folder** is named `yyyyMMdd_HHmmss_<IPv4>_<COMPUTERNAME>` and is created under `-OutputRoot`.
 
 ```
-<case folder>/
+<case folder>\
 |-- case_info.json              How the run was started ( operator, case, options, versions )
-|-- 001_Device/                 Contents varies on which modules were selected and which functions ran
-|-- 002_Users/                  "  "
-|-- 003_Network/                "  "
-|-- 004_Processes/              "  "
-|-- 005_System/                 "  "
-|-- 006_Prefetch/               "  "
-|-- 007_Event_Logs/             "  "
-|-- 008_Firewall/               "  "
-|-- 009_Encryptio/              "  "
-|-- 010_Internet/               "  "
-|-- 011_Raw_Artifacts/          "  "
-|-- EDD/                        ( if selected )
-|-- Logs/
+|-- 001_Device\                 Contents varies on which modules were selected and which functions ran
+|-- 002_Users\                  "  "
+|-- 003_Network\                "  "
+|-- 004_Processes\              "  "
+|-- 005_System\                 "  "
+|-- 006_Prefetch\               "  "
+|-- 007_Event_Logs\             "  "
+|-- 008_Firewall\               "  "
+|-- 009_Encryption\             "  "
+|-- 010_Internet\               "  "
+|-- 011_Raw_Artifacts\          "  "
+|-- EDD\                        ( if selected )
+|-- Logs\
 |   |-- <name>_Script.log       UTC log of everything the tool did
 |   |-- task_timings.csv        Time taken by each task
-|-- Hash_Results/
+|-- Hash_Results\
 |   |-- <name>_hash_values.csv  Hashes of all evidence files
 |   |-- final_hashes.csv        Hashes of the closed log and of the CSV above
-|-- Registry_Hives/<SID>/       Pristine NTUSER.DAT copies or reg-save snapshots
-|-- Process_Capture/            ( if selected )
-|-- Ram_Capture/                ( if selected )
+|-- Registry_Hives\<SID>\       Pristine NTUSER.DAT copies or reg-save snapshots
+|-- Process_Capture\            ( if selected )
+|-- Ram_Capture\                ( if selected )
 |-- <case folder>.zip           ( if selected; RAM image excluded )
 |-- <case folder>.zip.sha256    Hash of the zip, stored beside it
 ----------------------------------------------------------------------
@@ -349,15 +350,15 @@ The **case folder** is named `yyyyMMdd_HHmmss_<IPv4>_<COMPUTERNAME>` and is crea
 ## 8. Logging, Hashing & Chain Of Custody
 
 
-1. **Log.**  Every message is written to `/Logs/<name>_Script.log` as `[ISO-8601 UTC] [LEVEL] <message>`.  Levels are *INFO*, *SUCCESS*, *WARNING*, and *ERROR*.  A task that finishes prints how long it took, for example `Process completed. Output saved to 'available_log_files.txt' ( 3.45 seconds )`.
+1. **Log.**  Every message is written to `\Logs\<name>_Script.log` as `[ISO-8601 UTC] [LEVEL] <message>`.  Levels are *INFO*, *SUCCESS*, *WARNING*, and *ERROR*.  A task that finishes prints how long it took, for example `Process completed. Output saved to 'available_log_files.txt' ( 3.45 seconds )`.
 
 2. **Case record.**  The `case_info.json` file stores operator, agency, case number, computer, the account that ran the tool, start time in UTC with the local offset, PowerShell version, the full command line, the options selected, and the SHA-256 of the configuration file used.
 
-3. **Evidence hashes.**  After collection, every file outside `/Logs/` and `/Hash_Results/` is hashed ( SHA-256 and MD5, one read per file ) into `/Hash_Results/<name>_hash_values.csv`.  Paths are relative to the case folder, so the CSV stays valid after the folder is copied.
+3. **Evidence hashes.**  After collection, every file outside `\Logs\` and `\Hash_Results\` is hashed ( SHA-256 and MD5, one read per file ) into `\Hash_Results\<name>_hash_values.csv`.  Paths are relative to the case folder, so the CSV stays valid after the folder is copied.
 
-4. **Closing the log.**  The log is then closed, and nothing more is written to it.  `final_hashes.csv` records the SHA-256 of every file in `/Logs/` and of the evidence hash CSV.
+4. **Closing the log.**  The log is then closed, and nothing more is written to it.  `final_hashes.csv` records the SHA-256 of every file in `\Logs\` and of the evidence hash CSV.
 
-5. **Archive.**  With `-Archive`, the case folder is zipped ( without the `/Ram_Capture/` directory ), re-opened to confirm the entry count, and hashed into `<name>.zip.sha256`.
+5. **Archive.**  With `-Archive`, the case folder is zipped ( without the `\Ram_Capture\` directory ), re-opened to confirm the entry count, and hashed into `<name>.zip.sha256`.
 
 6. **Record two values.**  The tool prints the SHA-256 of `final_hashes.csv` and of the zip when it finishes.  ***Write both in your case notes.***  To verify later, hash each file listed in the CSV and compare it with the recorded value.
 
@@ -365,7 +366,7 @@ The **case folder** is named `yyyyMMdd_HHmmss_<IPv4>_<COMPUTERNAME>` and is crea
 ## 9. Configuration
 
 
-Shared settings are in `/config/TriageConfig.psd1` and are read through `Get-TriageConfig`.  The file is a PowerShell **data file** : it can contain only literal values (strings, numbers, `$true`, `$false`, `$null`, arrays and hashtables).  Variables such as `$PSScriptRoot` or `$env:...` are not allowed and cause the tool to exit with code `2`.
+Shared settings are in `\config\TriageConfig.psd1` and are read through `Get-TriageConfig`.  The file is a PowerShell **data file** : it can contain only literal values (strings, numbers, `$true`, `$false`, `$null`, arrays and hashtables).  Variables such as `$PSScriptRoot` or `$env:...` are not allowed and cause the tool to exit with code `2`.
 
 1. `SchemaVersion` : Version of the configuration layout.
 
@@ -395,11 +396,11 @@ The tool is designed to change as little as possible, but running any program ch
 
 2. **Profiles.**  `-NoProfile` stops the target's PowerShell profile scripts from running.
 
-3. **PsInfo EULA.**  `PsInfo.exe -accepteula` creates `HKCU\Software\Sysinternals\PsInfo\EulaAccepted` for the account running the tool.
+3. **PsInfo EULA.**  `PsInfo.exe -accepteula` creates `\HKCU\Software\Sysinternals\PsInfo\EulaAccepted` for the account running the tool.
 
-4. **Temporary hives.**  Logged-off users' hive copies are loaded briefly under `HKU\TRIAGE_<SID>` from a working copy in `/_scratch/` on the toolkit drive, then unloaded and deleted.
+4. **Temporary hives.**  Logged-off users' hive copies are loaded briefly under `\HKU\TRIAGE_<SID>` from a working copy in `\_scratch\` on the toolkit drive, then unloaded and deleted.
 
-5. **Execution artifacts.**  `powershell.exe` and each tool run from `/bin/` leave the usual traces ( e.g., Prefetch, Amcache, ShimCache, event logs ).
+5. **Execution artifacts.**  `powershell.exe` and each tool run from `\bin\` leave the usual traces ( e.g., Prefetch, Amcache, ShimCache, event logs ).
 
 6. `reg save` of `SAM` and `SECURITY` will probably trip EDR.  It matches the classic credential-dumping pattern and may also appear in the Security log if object auditing is on.  Tell whoever runs the endpoint protection before a live collection.  These files, and the copies from `SystemHives`, contain password hashes, so treat the case folder as sensitive.
 
@@ -407,7 +408,7 @@ The tool is designed to change as little as possible, but running any program ch
 
 8. Shared-read copies of live databases can be inconsistent.  SRUM and browser databases may be mid-write when copied.  The manifest's `Method` column shows which files were copied that way.
 
-9. `$MFT` and `$UsnJrnl:$J` can be large ( hundreds of MB to several GB ).  The free-space check and the `011_Raw_Artifacts\NTFS` zip exclusion above cover the disk side.  Both go through RawCopy only.  I haven't confirmed how it writes the sparse `$J` stream, so check the output size on a lab VM.
+9. `$MFT` and `$UsnJrnl:$J` can be large ( hundreds of MB to several GB ).  The free-space check and the `\011_Raw_Artifacts\NTFS` zip exclusion above cover the disk side.  Both go through RawCopy only.  I haven't confirmed how it writes the sparse `$J` stream, so check the output size on a lab VM.
 
 10. Defender quarantine could contains live malware, in an obfuscated form.  Keep it away from other people's machines, and expect antivirus on your workstation to react to it.  The `robocopy /B` approach relies on the backup privilege that an elevated administrator token holds.  Confirm on a lab VM that the Quarantine folder actually copies.
 
@@ -421,7 +422,7 @@ The tool is designed to change as little as possible, but running any program ch
 ## 11. Sensitive Data
 
 
-The case folder can contain one (or more) of the following items :
+The case folder can contain one ( or more ) of the following items :
 
 1. BitLocker recovery passwords from the `009_Encryption` module.
 
@@ -462,15 +463,15 @@ Treat the collection drive as sensitive media.  Consider protecting it with **Bi
 
 | Symptom | Likely Cause And Fix |
 | ------- | -------------------- |
-| `CRITICAL: cannot load the triage module` | Read the message.  A missing name means it is not listed in `FunctionsToExport` in `triage.psd1`.  A message about a dynamic expression means `/config/TriageConfig.psd1` contains a variable. |
-| `Configuration file ... is missing the required key` | `/config/TriageConfig.psd1` is missing `Modules`, `Binaries`, or `Defaults`. |
-| `... is missing from /bin/ or failed its hash check` | The file is not in `/bin/`, or it changed since `__hashes.json` was built.  Re-copy it, or rebuild the manifest if the change was intended. |
+| `CRITICAL: cannot load the triage module` | Read the message.  A missing name means it is not listed in `FunctionsToExport` in `triage.psd1`.  A message about a dynamic expression means `\config\TriageConfig.psd1` contains a variable. |
+| `Configuration file ... is missing the required key` | `\config\TriageConfig.psd1` is missing `Modules`, `Binaries`, or `Defaults`. |
+| `... is missing from \bin\ or failed its hash check` | The file is not in `\bin\`, or it changed since `__hashes.json` was built.  Re-copy it, or rebuild the manifest if the change was intended. |
 | Exit code 2 from `run-triage.cmd` | Not run as administrator, or an unattended run is missing `-Operator` or `-CaseNumber`. |
 | Exit code 1 | Search the log for `[ERROR]`. |
-| `The process cannot access the file ... .DAT` | A hive from an interrupted run is still loaded.  Run `reg query HKU \| findstr TRIAGE_` and `reg unload HKU\<name>`, or just run the tool again (it unloads leftovers at start).  Run from a local folder, not a cloud-synced one. |
+| `The process cannot access the file ... .DAT` | A hive from an interrupted run is still loaded.  Run `reg query HKU \| findstr TRIAGE_` and `reg unload HKU\<name>`, or just run the tool again ( it unloads leftovers at start ).  Run from a local folder, not a cloud-synced one. |
 | The tool seems to hang in the Internet module | A call to `sqlite3.exe` has no arguments and is waiting at its prompt.  Type `.quit`.  Calls must pass the database and query as arguments and use `-batch`. |
-| An event log shows *No data was found* | The log exists but is empty.  This is informational, not an error. |
-| A usage screen from `net` appears | The trusted `net.exe` could not run.  Copy `net1.exe` into `/bin/` (and its `.mui` file into `/bin/en-US/`) and rebuild the manifest. |
+| An event log shows **No data was found** | The log exists but is empty.  This is informational, not an error. |
+| A usage screen from `net` appears | The trusted `net.exe` could not run.  Copy `net1.exe` into `\bin\` (and its `.mui` file into `\bin\en-US\`) and rebuild the manifest. |
 
 
 ## 14. Development Notes
@@ -487,7 +488,7 @@ Treat the collection drive as sensitive media.  Consider protecting it with **Bi
 
 4. Run an external program through `Get-TriageBinary`, and add the tool under `Binaries` in the configuration file.  Capture its output with `2>&1` so error text cannot reach the screen.
 
-5. Rebuild `/bin/__hashes.json` if a new binary or other file was added.
+5. Rebuild `\bin\__hashes.json` if a new binary or other file was added.
 
 
 ### 14.2 Quality Checks
@@ -513,4 +514,4 @@ Import-PowerShellDataFile -Path .\config\TriageConfig.psd1
 ## 15. License
 
 
-Released under the GNU General Public License, version 3 or later.  See [LICENSE](LICENSE).  The third-party tools in `/bin/` are not covered by this license; each has its own terms.
+Released under the GNU General Public License, version 3 or later.  See [LICENSE](LICENSE).  The third-party tools in `\bin\` are not covered by this license; each has its own terms and are not distrubuted with this repository.
