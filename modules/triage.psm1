@@ -22,7 +22,7 @@ function Invoke-DfirTriageScan {
 
             (a) Magnet RAM Capture [-CaptureRam|-Ram],
             (b) Encrypted Disk Detector [-RunEdd|-Edd], and
-            (c) Magnet Process Capture [-GetProcesses|-GP].
+            (c) Magnet Process Capture [-GetProcesses|-Proc].
 
         5.  Mounts the user registry hives, runs each selected module
             into its own subfolder of the results folder, and dismounts
@@ -33,10 +33,10 @@ function Invoke-DfirTriageScan {
             log with 'Close-TriageLog'.
 
         7.  Creates a ZIP of the results folder if -Archive was given
-            ( 'Invoke-CaseArchive' ).
+            ('Invoke-CaseArchive').
 
-        8.  Shows the values to record in the case notes ( the hash of
-            'final_hashes.csv' and, if made, of the ZIP ), and stores a
+        8.  Shows the values to record in the case notes (the hash of
+            'final_hashes.csv' and, if made, of the ZIP), and stores a
             summary in '$global:TriageResult'.
 
     Modules always run in the fixed order of the internal workflow table,
@@ -121,11 +121,12 @@ function Invoke-DfirTriageScan {
         -CaseNumber '2026-12345' `
         -Modules '001_Device', '003_Network' `
         -CaptureRam `
+        -GetProcesses `
         -Archive `
         $global:TriageResult.ExitCode
 
-    Runs two modules, captures RAM, creates an archive, and then reads the
-    exit code.
+    Runs two modules (001 and 003), captures RAM, captures running processes,
+    creates a .zip archive, and then reads the exit code.
 
     .NOTES
     Run from an elevated PowerShell session with the toolkit's bin folder
@@ -290,7 +291,8 @@ function Invoke-DfirTriageScan {
         # Warn if the config lists a module that has no code behind it
         foreach ($Listed in (Get-TriageConfig -Key "Modules")) {
             if (-not $DfirScanWorkflow.Contains(($Listed -split "_")[0])) {
-                $NoActionMsg = "Config lists [ $Listed ] but triage.psm1 has no action for it."
+                $NoActionMsg = "Config lists [ $Listed ] but triage.psm1 has " +
+                    "no action for it."
                 Show-Message -Message $NoActionMsg -Level WARNING -AddToLog
             }
         }
@@ -330,8 +332,10 @@ function Invoke-DfirTriageScan {
         "$( $global:TriageWarningCount ) warning(s) so far. Hashing evidence..."
     Show-Message -Message $FinishMsg -Level INFO -AddToLog -MessageColor Magenta
 
-    $global:TriageTimings | Export-Csv -LiteralPath (Join-Path -Path $ResultsFolder -ChildPath `
-        "Logs\task_timings.csv") -NoTypeInformation -Encoding UTF8
+    $global:TriageTimings | Export-Csv -LiteralPath (Join-Path `
+        -Path $ResultsFolder -ChildPath "Logs\task_timings.csv") `
+        -NoTypeInformation `
+        -Encoding UTF8
 
     Get-FileHashes -ResultsFolder $ResultsFolder
 
