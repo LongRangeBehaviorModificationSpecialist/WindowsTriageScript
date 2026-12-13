@@ -23,7 +23,7 @@ A PowerShell toolkit for fast, live triage of a Windows computer.  It is run fro
     - [4.2 Trusted Copies Of Windows Utilities](#42-trusted-copies-of-windows-utilities)
     - [4.3 Build The Hash Manifest](#43-build-the-hash-manifest)
   - [5. Running The Application](#5-running-the-application)
-    - [5.1 Command Line ( Recommended )](#51-command-line--recommended-)
+    - [5.1 Command Line (Recommended)](#51-command-line--recommended-)
     - [5.2 Parameters](#52-parameters)
     - [5.3 Exit Codes](#53-exit-codes)
   - [6. What Is Collected](#6-what-is-collected)
