@@ -68,7 +68,7 @@ A PowerShell toolkit for fast, live triage of a Windows computer.  It is run fro
 
 ## 2. Requirements
 
-1. Operating System -- Windows 10 / 11 or Windows Server.
+1. _Operating System_ -- Windows 10 / 11 or Windows Server.
 
 2. PowerShell -- Windows PowerShell 5.1 (the tested platform).
 
